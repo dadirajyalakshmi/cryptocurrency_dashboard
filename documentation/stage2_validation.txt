@@ -1,0 +1,10 @@
+STAGE 2 VALIDATION - cleaned vs raw
+raw rows=17600 clean rows=17600 fact rows=17600 match=True
+sum market_cap raw=436959286836984 clean=436959286836984 equal=True
+sum volume raw=22751586227842.70 clean=22751586227842.70 equal=True
+all price/mcap/volume/rank values identical to raw=True
+fact duplicate (date,crypto_id) keys=0
+fact dates missing from Dim_Date=0 crypto ids missing from Dim_Crypto=0
+Dim_Cryptocurrency rows=143 unique ids=143
+Dim_Date rows=178 has_data True=176 False=['2026-08-27', '2026-09-29']
+Latest snapshot 2026-10-15: coins=100 total_mcap=2,798,324,382,944 total_volume=185,671,555,382 gainers=68 losers=30

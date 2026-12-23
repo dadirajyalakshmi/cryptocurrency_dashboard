@@ -1,0 +1,144 @@
+crypto_id,symbol,name,last_seen_rank,rank_category,first_seen_date,last_seen_date,days_present
+bitcoin,BTC,Bitcoin,1,Top 10,2026-04-21,2026-10-15,176
+ethereum,ETH,Ethereum,2,Top 10,2026-04-21,2026-10-15,176
+tether,USDT,Tether,3,Top 10,2026-04-21,2026-10-15,176
+binancecoin,BNB,BNB,4,Top 10,2026-04-21,2026-10-15,176
+ripple,XRP,XRP,5,Top 10,2026-04-21,2026-10-15,176
+usd-coin,USDC,USDC,6,Top 10,2026-04-21,2026-10-15,176
+solana,SOL,Solana,7,Top 10,2026-04-21,2026-10-15,176
+tron,TRX,TRON,8,Top 10,2026-04-21,2026-10-15,176
+figure-heloc,FIGR_HELOC,Figure Heloc,9,Top 10,2026-04-21,2026-10-15,176
+zcash,ZEC,Zcash,10,Top 10,2026-04-21,2026-10-15,176
+hyperliquid,HYPE,Hyperliquid,11,Top 50,2026-04-21,2026-10-15,176
+dogecoin,DOGE,Dogecoin,12,Top 50,2026-04-21,2026-10-15,176
+monero,XMR,Monero,13,Top 50,2026-04-21,2026-10-15,176
+usds,USDS,USDS,14,Top 50,2026-04-21,2026-10-15,176
+chainlink,LINK,Chainlink,15,Top 50,2026-04-21,2026-10-15,176
+whitebit,WBT,WhiteBIT Coin,16,Top 50,2026-04-21,2026-10-15,176
+cardano,ADA,Cardano,17,Top 50,2026-04-21,2026-10-15,176
+leo-token,LEO,LEO Token,18,Top 50,2026-04-21,2026-10-15,176
+near,NEAR,NEAR Protocol,19,Top 50,2026-04-21,2026-10-15,176
+rain,RAIN,Rain,20,Top 50,2026-04-21,2026-10-15,176
+stellar,XLM,Stellar,21,Top 50,2026-04-21,2026-10-15,176
+bitcoin-cash,BCH,Bitcoin Cash,22,Top 50,2026-04-21,2026-10-15,176
+ethena-usde,USDE,Ethena USDe,23,Top 50,2026-04-21,2026-10-15,176
+litecoin,LTC,Litecoin,24,Top 50,2026-04-21,2026-10-15,176
+uniswap,UNI,Uniswap,25,Top 50,2026-04-21,2026-10-15,176
+dai,DAI,Dai,26,Top 50,2026-04-21,2026-10-15,176
+avalanche-2,AVAX,Avalanche,27,Top 50,2026-04-21,2026-10-15,176
+sui,SUI,Sui,28,Top 50,2026-04-21,2026-10-15,176
+canton-network,CC,Canton,29,Top 50,2026-04-21,2026-10-15,176
+usd1-wlfi,USD1,USD1,30,Top 50,2026-04-21,2026-10-15,176
+the-open-network,GRAM,Gram (prev. Toncoin),31,Top 50,2026-04-21,2026-10-15,176
+hedera-hashgraph,HBAR,Hedera,32,Top 50,2026-04-21,2026-10-15,176
+tether-gold,XAUT,Tether Gold,33,Top 50,2026-04-21,2026-10-15,176
+bittensor,TAO,Bittensor,34,Top 50,2026-04-21,2026-10-15,176
+global-dollar,USDG,Global Dollar,35,Top 50,2026-04-21,2026-10-15,176
+shiba-inu,SHIB,Shiba Inu,36,Top 50,2026-04-21,2026-10-15,176
+quant-network,QNT,Quant,37,Top 50,2026-04-21,2026-10-15,176
+crypto-com-chain,CRO,Cronos,38,Top 50,2026-04-21,2026-10-15,176
+bitway,BTW,Bitway,39,Top 50,2026-08-10,2026-10-15,65
+paypal-usd,PYUSD,PayPal USD,40,Top 50,2026-04-21,2026-10-15,176
+ethena,ENA,Ethena,41,Top 50,2026-04-21,2026-10-15,176
+okb,OKB,OKB,42,Top 50,2026-04-21,2026-10-15,176
+aave,AAVE,Aave,43,Top 50,2026-04-21,2026-10-15,176
+ripple-usd,RLUSD,Ripple USD,44,Top 50,2026-04-21,2026-10-15,176
+hashnote-usyc,USYC,Circle USYC,45,Top 50,2026-04-21,2026-10-15,176
+ondo-us-dollar-yield,USDY,Ondo US Dollar Yield,46,Top 50,2026-04-21,2026-10-15,176
+dexe,DEXE,DeXe,46,Top 50,2026-04-21,2026-07-20,83
+ondo-finance,ONDO,Ondo,47,Top 50,2026-04-21,2026-10-15,176
+lab,LAB,LAB,48,Top 50,2026-05-30,2026-07-07,39
+blackrock-usd-institutional-digital-liquidity-fund,BUIDL,BlackRock USD Institutional Digital Liquidity Fund,48,Top 50,2026-04-21,2026-10-15,176
+pump-fun,PUMP,Pump.fun,49,Top 50,2026-04-21,2026-10-15,165
+polkadot,DOT,Polkadot,50,Top 50,2026-04-21,2026-10-15,176
+worldcoin-wld,WLD,Worldcoin,51,Others,2026-04-21,2026-10-15,176
+aster-2,ASTER,Aster,52,Others,2026-04-21,2026-10-15,176
+falcon-finance,USDF,Falcon USD,53,Others,2026-04-21,2026-10-15,176
+memecore,M,MemeCore,54,Others,2026-04-21,2026-10-15,176
+pax-gold,PAXG,PAX Gold,55,Others,2026-04-21,2026-10-15,176
+world-liberty-financial,WLFI,World Liberty Financial,56,Others,2026-04-21,2026-10-15,176
+usdd,USDD,USDD,57,Others,2026-04-21,2026-10-15,176
+mantle,MNT,Mantle,58,Others,2026-04-21,2026-10-15,176
+pepe,PEPE,Pepe,59,Others,2026-04-21,2026-10-15,176
+internet-computer,ICP,Internet Computer,60,Others,2026-04-21,2026-10-15,176
+morpho,MORPHO,Morpho,61,Others,2026-04-21,2026-10-15,176
+spiko-amundi-overnight-swap-fund-eur,EURSAFO,Spiko Amundi Overnight Swap Fund (EUR),62,Others,2026-06-10,2026-10-15,116
+sky,SKY,Sky,63,Others,2026-04-21,2026-10-15,176
+united-stables,U,United Stables,64,Others,2026-04-21,2026-10-15,176
+htx-dao,HTX,HTX DAO,65,Others,2026-04-21,2026-10-15,176
+bitget-token,BGB,Bitget Token,66,Others,2026-04-21,2026-10-15,176
+bfusd,BFUSD,BFUSD,67,Others,2026-04-21,2026-10-15,176
+arbitrum,ARB,Arbitrum,68,Others,2026-04-21,2026-10-15,152
+ethereum-classic,ETC,Ethereum Classic,69,Others,2026-04-21,2026-10-15,176
+usdgo,USDGO,USDGO,70,Others,2026-06-26,2026-10-15,110
+venice-token,VVV,Venice Token,71,Others,2026-05-07,2026-10-15,155
+gatechain-token,GT,Gate,72,Others,2026-04-21,2026-10-15,176
+just,JST,JUST,73,Others,2026-04-21,2026-10-15,176
+adi-token,ADI,ADI,74,Others,2026-06-21,2026-07-22,32
+algorand,ALGO,Algorand,74,Others,2026-04-21,2026-10-15,176
+jupiter-exchange-solana,JUP,Jupiter,75,Others,2026-04-21,2026-10-15,173
+kucoin-shares,KCS,KuCoin,76,Others,2026-04-21,2026-10-15,176
+render-token,RENDER,Render,77,Others,2026-04-21,2026-10-15,176
+polygon-ecosystem-token,POL,POL (ex-MATIC),78,Others,2026-04-21,2026-10-15,176
+kaspa,KAS,Kaspa,79,Others,2026-04-21,2026-10-15,176
+filecoin,FIL,Filecoin,80,Others,2026-04-21,2026-10-15,176
+blockchain-capital,BCAP,Blockchain Capital,81,Others,2026-04-21,2026-10-15,176
+cosmos,ATOM,Cosmos Hub,82,Others,2026-04-21,2026-10-15,176
+aerodrome-finance,AERO,Aerodrome Finance,83,Others,2026-07-04,2026-10-15,38
+pi-network,PI,Pi Network,84,Others,2026-04-21,2026-10-15,176
+injective-protocol,INJ,Injective,85,Others,2026-05-25,2026-10-15,69
+nexo,NEXO,NEXO,86,Others,2026-04-21,2026-10-15,176
+usdtb,USDTB,USDtb,86,Others,2026-04-21,2026-07-14,84
+layerzero,ZRO,LayerZero,87,Others,2026-10-03,2026-10-15,13
+open-usd,OUSD,Open USD,88,Others,2026-10-02,2026-10-15,14
+build-on,B,BUILDon,88,Others,2026-05-11,2026-05-13,3
+superstate-short-duration-us-government-securities-fund-ustb,USTB,Invesco Short Duration US Government Securities Fund,89,Others,2026-04-21,2026-10-15,176
+audiera,BEAT,Audiera,90,Others,2026-06-06,2026-08-10,62
+lighter,LIT,Lighter,90,Others,2026-07-05,2026-10-15,101
+ylds,YLDS,YLDS,90,Others,2026-04-21,2026-08-29,98
+blockstack,STX,Stacks,91,Others,2026-09-20,2026-10-15,22
+janus-henderson-anemoy-treasury-fund,JTRSY,Janus Henderson Anemoy Treasury Fund,92,Others,2026-04-21,2026-09-16,148
+pyth-network,PYTH,Pyth Network,92,Others,2026-09-27,2026-10-15,6
+aptos,APT,Aptos,93,Others,2026-04-21,2026-10-15,116
+velvet,VELVET,Velvet,93,Others,2026-06-11,2026-07-01,6
+marscat-token,MCAT,Marscat Token,93,Others,2026-09-17,2026-09-17,1
+humanity,H,Humanity,93,Others,2026-05-30,2026-06-14,11
+talus,US,Talus,94,Others,2026-07-31,2026-08-03,4
+stable-2,STABLE,​​Stable,94,Others,2026-04-21,2026-10-15,176
+janus-henderson-anemoy-aaa-clo-fund,JAAA,Janus Henderson Anemoy AAA CLO Fund,95,Others,2026-06-09,2026-09-22,105
+midnight-3,NIGHT,Midnight,95,Others,2026-04-21,2026-10-15,72
+akedo,AKE,Akedo,96,Others,2026-09-15,2026-10-15,19
+skyai,SKYAI,SkyAI,96,Others,2026-05-04,2026-05-09,6
+siren-2,SIREN,Siren,96,Others,2026-04-25,2026-06-10,20
+terra-luna,LUNC,Terra Luna Classic,97,Others,2026-05-04,2026-05-06,3
+virtual-protocol,VIRTUAL,Virtuals Protocol,97,Others,2026-05-06,2026-05-10,5
+pancakeswap-token,CAKE,PancakeSwap,97,Others,2026-04-21,2026-10-15,59
+eutbl,EUTBL,Spiko EU T-Bills Money Market Fund,97,Others,2026-04-21,2026-10-01,162
+gho,GHO,GHO,98,Others,2026-04-21,2026-10-15,176
+fetch-ai,FET,Artificial Superintelligence Alliance,98,Others,2026-05-26,2026-06-03,9
+spx6900,SPX,SPX6900,98,Others,2026-09-04,2026-09-04,1
+bianrensheng,币安人生,币安人生 (BinanceLife),98,Others,2026-05-31,2026-09-05,79
+raydium,RAY,Raydium,99,Others,2026-10-07,2026-10-07,1
+pearl-2,PRL,Pearl,99,Others,2026-10-14,2026-10-14,1
+xdce-crowd-sale,XDC,XDC Network,99,Others,2026-04-21,2026-10-15,157
+pons,PONS,Pons,99,Others,2026-09-05,2026-09-08,3
+ether-fi,ETHFI,Ether.fi,99,Others,2026-08-16,2026-10-13,49
+ousg,OUSG,OUSG,99,Others,2026-04-21,2026-06-05,39
+usx,USX,USX,99,Others,2026-06-10,2026-08-20,31
+kite-2,KITE,Kite,100,Others,2026-05-18,2026-05-21,4
+bonk,BONK,Bonk,100,Others,2026-04-21,2026-05-24,33
+unibase,UB,Unibase,100,Others,2026-05-15,2026-05-27,2
+apxusd,APXUSD,apxUSD,100,Others,2026-05-27,2026-06-02,5
+a7a5,A7A5,A7A5,100,Others,2026-05-28,2026-08-15,14
+euro-coin,EURC,EURC,100,Others,2026-08-14,2026-08-17,4
+true-usd,TUSD,TrueUSD,100,Others,2026-06-25,2026-08-20,25
+vechain,VET,VeChain,100,Others,2026-04-21,2026-10-11,80
+beldex,BDX,Beldex,100,Others,2026-04-21,2026-10-14,156
+curve-dao-token,CRV,Curve DAO,100,Others,2026-09-01,2026-09-09,8
+usual-usd,USD0,Usual USD,100,Others,2026-04-21,2026-09-17,124
+official-trump,TRUMP,Official Trump,100,Others,2026-04-21,2026-09-21,40
+pudgy-penguins,PENGU,Pudgy Penguins,100,Others,2026-04-22,2026-09-26,46
+flare-networks,FLR,Flare,100,Others,2026-04-21,2026-09-28,152
+dash,DASH,Dash,100,Others,2026-05-04,2026-10-13,63
+hash-2,HASH,Provenance Blockchain,100,Others,2026-04-21,2026-08-18,54
+starknet,STRK,Starknet,100,Others,2026-10-10,2026-10-15,3

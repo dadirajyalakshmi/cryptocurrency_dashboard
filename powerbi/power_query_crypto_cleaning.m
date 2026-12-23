@@ -72,7 +72,7 @@ let
         each if [high_low_valid] then [high_24h] else null, type number),
     AddedCleanLow = Table.AddColumn(AddedCleanHigh, "low_clean",
         each if [high_low_valid] then [low_24h] else null, type number),
-    RemovedRawRange = Table.RemoveColumns(AddedCleanLow, {"high_24h", "low_24h"}),
+    RemovedRawRange = Table.RemoveColumns(AddedCleanLow, {"high_24h", "low_24h", "price_range_24h"}),
     RenamedRange = Table.RenameColumns(RemovedRawRange, {{"high_clean", "high_24h"}, {"low_clean", "low_24h"}}),
 
     // Step 6: recalculate price range, volatility %, and outlier flag
@@ -120,14 +120,14 @@ let
 
     // Step 11: consistent column names and final column order
     RenamedColumns = Table.RenameColumns(AddedUpdatedUtc, {
-        {"fetch_date", "date"}, {"id", "crypto_id"}, {"rank_category", "rank_category"},
+        {"fetch_date", "date"}, {"id", "crypto_id"},
         {"current_price", "current_price_usd"}, {"market_cap", "market_cap_usd"},
         {"trading_volume", "trading_volume_usd"}, {"high_24h", "high_24h_usd"},
         {"low_24h", "low_24h_usd"}, {"price_range_24h", "price_range_24h_usd"},
         {"price_change_percentage_24h", "price_change_pct_24h"}, {"volatility_pct", "volatility_pct_24h"},
         {"updated_utc", "last_updated_utc"}
     }),
-    RemovedHelperColumns = Table.RemoveColumns(RenamedColumns, {"price_range_24h", "last_updated"}),
+    RemovedHelperColumns = Table.RemoveColumns(RenamedColumns, {"last_updated"}),
     FinalColumns = Table.SelectColumns(RemovedHelperColumns, {
         "date", "year", "quarter", "month", "month_name", "day", "weekday", "weekday_num",
         "crypto_id", "symbol", "name", "rank", "rank_category",

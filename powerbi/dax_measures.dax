@@ -1,0 +1,337 @@
+-- ============================================================================
+-- Cryptocurrency Market Intelligence & Analytics — DAX measure library
+-- Model: Fact_Crypto_Market (many) -> Dim_Date (one, on date)
+--                               (many) -> Dim_Cryptocurrency (one, on crypto_id)
+-- Beginner-friendly explanation & validation values:
+--   documentation/dax_measures_guide.md
+-- ============================================================================
+
+
+-- ----------------------------------------------------------------------------
+-- 0. HELPER MEASURES
+-- ----------------------------------------------------------------------------
+
+-- Latest snapshot date inside the current filter context (e.g. a date slicer).
+Latest Snapshot Date =
+MAX ( Fact_Crypto_Market[date] )
+
+-- Timestamp of the most recent source refresh (UTC). Format as dd mmm yyyy HH:nn.
+Last Data Refresh (UTC) =
+MAX ( Fact_Crypto_Market[last_updated_utc] )
+
+-- Ready-to-display refresh label for a card.
+Last Data Refresh Label =
+"Last refreshed: "
+    & FORMAT ( MAX ( Fact_Crypto_Market[last_updated_utc] ), "dd mmm yyyy HH:nn" )
+    & " UTC"
+
+-- Label for dynamic page titles: shows the coin(s) selected in a slicer.
+Selected Cryptocurrency =
+SELECTEDVALUE ( Dim_Cryptocurrency[name], "All Cryptocurrencies" )
+
+-- Human-readable title that reacts to the date slicer.
+Dynamic Title - Top 10 Market Cap =
+"Top 10 Cryptocurrencies by Market Cap — "
+    & FORMAT ( [Latest Snapshot Date], "dd mmm yyyy" )
+
+-- Count of calendar days in the selected range that have no source snapshot.
+Missing Source Dates =
+CALCULATE (
+    COUNTROWS ( Dim_Date ),
+    Dim_Date[has_data] = FALSE
+)
+
+
+-- ----------------------------------------------------------------------------
+-- 1. MARKET OVERVIEW KPIs  (snapshot-based: latest date in filter context)
+-- ----------------------------------------------------------------------------
+
+-- Number of different coins in the latest snapshot (100 on 2026-10-15).
+Total Cryptocurrencies =
+VAR LatestDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        DISTINCTCOUNT ( Fact_Crypto_Market[crypto_id] ),
+        Fact_Crypto_Market[date] = LatestDate
+    )
+
+-- Sum of market cap over the latest snapshot only ($2.80T on 2026-10-15).
+-- NEVER sum market_cap_usd across all dates: that would add the same coins 176 times.
+Total Market Capitalization =
+VAR LatestDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        SUM ( Fact_Crypto_Market[market_cap_usd] ),
+        Fact_Crypto_Market[date] = LatestDate
+    )
+
+-- Sum of 24h trading volume over the latest snapshot ($185.67B on 2026-10-15).
+Total Trading Volume =
+VAR LatestDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        SUM ( Fact_Crypto_Market[trading_volume_usd] ),
+        Fact_Crypto_Market[date] = LatestDate
+    )
+
+-- Average 24h percentage change of all coins in the latest snapshot (+1.419%).
+Average 24h Price Change =
+VAR LatestDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        AVERAGE ( Fact_Crypto_Market[price_change_pct_24h] ),
+        Fact_Crypto_Market[date] = LatestDate
+    )
+
+-- Highest coin price in the latest snapshot ($82,325 BTC).
+Highest Cryptocurrency Price =
+VAR LatestDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        MAX ( Fact_Crypto_Market[current_price_usd] ),
+        Fact_Crypto_Market[date] = LatestDate
+    )
+
+-- Lowest coin price in the latest snapshot (~$0.00000165 HTX).
+Lowest Cryptocurrency Price =
+VAR LatestDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        MIN ( Fact_Crypto_Market[current_price_usd] ),
+        Fact_Crypto_Market[date] = LatestDate
+    )
+
+-- Number of coins with a positive 24h change in the latest snapshot (68).
+Total Market Gainers =
+VAR LatestDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        COUNTROWS ( Fact_Crypto_Market ),
+        Fact_Crypto_Market[date] = LatestDate,
+        Fact_Crypto_Market[price_change_pct_24h] > 0
+    )
+
+-- Number of coins with a negative 24h change in the latest snapshot (30).
+Total Market Losers =
+VAR LatestDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        COUNTROWS ( Fact_Crypto_Market ),
+        Fact_Crypto_Market[date] = LatestDate,
+        Fact_Crypto_Market[price_change_pct_24h] < 0
+    )
+
+-- Symbol of the coin with the highest 24h change in the latest snapshot (AKE).
+Best Performing Cryptocurrency =
+VAR LatestDate = [Latest Snapshot Date]
+VAR BestChange =
+    CALCULATE (
+        MAX ( Fact_Crypto_Market[price_change_pct_24h] ),
+        Fact_Crypto_Market[date] = LatestDate
+    )
+VAR BestRows =
+    FILTER (
+        ALLSELECTED ( Fact_Crypto_Market ),
+        Fact_Crypto_Market[date] = LatestDate
+            && Fact_Crypto_Market[price_change_pct_24h] = BestChange
+    )
+RETURN
+    CONCATENATEX ( BestRows, RELATED ( Dim_Cryptocurrency[symbol] ), ", " )
+
+-- Symbol of the coin with the lowest 24h change in the latest snapshot (BTW).
+Worst Performing Cryptocurrency =
+VAR LatestDate = [Latest Snapshot Date]
+VAR WorstChange =
+    CALCULATE (
+        MIN ( Fact_Crypto_Market[price_change_pct_24h] ),
+        Fact_Crypto_Market[date] = LatestDate
+    )
+VAR WorstRows =
+    FILTER (
+        ALLSELECTED ( Fact_Crypto_Market ),
+        Fact_Crypto_Market[date] = LatestDate
+            && Fact_Crypto_Market[price_change_pct_24h] = WorstChange
+    )
+RETURN
+    CONCATENATEX ( WorstRows, RELATED ( Dim_Cryptocurrency[symbol] ), ", " )
+
+-- 24h change of the best performer (+17.28%).
+Best Performer 24h Change % =
+VAR LatestDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        MAX ( Fact_Crypto_Market[price_change_pct_24h] ),
+        Fact_Crypto_Market[date] = LatestDate
+    )
+
+-- 24h change of the worst performer (-14.13%).
+Worst Performer 24h Change % =
+VAR LatestDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        MIN ( Fact_Crypto_Market[price_change_pct_24h] ),
+        Fact_Crypto_Market[date] = LatestDate
+    )
+
+
+-- ----------------------------------------------------------------------------
+-- 2. ADVANCED ANALYTICAL MEASURES
+-- ----------------------------------------------------------------------------
+
+-- Share of the whole top-100 market cap held by the coin(s) in the current row
+-- (BTC = 59.13%, ETH = 10.73% on 2026-10-15). Denominator ignores visual rows
+-- and rank-category filters so it always means "share of the latest top-100".
+Market Capitalization Dominance % =
+VAR LatestDate = [Latest Snapshot Date]
+VAR CoinMarketCap =
+    CALCULATE (
+        SUM ( Fact_Crypto_Market[market_cap_usd] ),
+        Fact_Crypto_Market[date] = LatestDate
+    )
+VAR TotalMarketCap =
+    CALCULATE (
+        SUM ( Fact_Crypto_Market[market_cap_usd] ),
+        Fact_Crypto_Market[date] = LatestDate,
+        ALL ( Dim_Cryptocurrency ),
+        ALL ( Fact_Crypto_Market[rank_category] )
+    )
+RETURN
+    DIVIDE ( CoinMarketCap, TotalMarketCap )
+
+-- Share of total latest-day trading volume (USDT = 40.47% on 2026-10-15).
+Trading Volume Share % =
+VAR LatestDate = [Latest Snapshot Date]
+VAR CoinVolume =
+    CALCULATE (
+        SUM ( Fact_Crypto_Market[trading_volume_usd] ),
+        Fact_Crypto_Market[date] = LatestDate
+    )
+VAR TotalVolume =
+    CALCULATE (
+        SUM ( Fact_Crypto_Market[trading_volume_usd] ),
+        Fact_Crypto_Market[date] = LatestDate,
+        ALL ( Dim_Cryptocurrency ),
+        ALL ( Fact_Crypto_Market[rank_category] )
+    )
+RETURN
+    DIVIDE ( CoinVolume, TotalVolume )
+
+-- How much of the snapshot market cap traded in 24h (0.0664 = 6.64% aggregate).
+Volume-to-Market-Cap Ratio =
+DIVIDE ( [Total Trading Volume], [Total Market Capitalization] )
+
+-- Price of the same coin on the previous calendar day.
+-- Use in a visual with one date (table row, line-chart date axis or single-date slicer).
+Previous Day Price =
+CALCULATE (
+    SUM ( Fact_Crypto_Market[current_price_usd] ),
+    DATEADD ( Dim_Date[date], -1, DAY )
+)
+
+-- Change in USD vs the previous calendar day (use with ONE coin selected).
+Daily Price Change =
+SUM ( Fact_Crypto_Market[current_price_usd] ) - [Previous Day Price]
+
+-- Percentage return vs the previous calendar day (use with ONE coin selected).
+Daily Return % =
+DIVIDE ( [Daily Price Change], [Previous Day Price] )
+
+-- Average price over the last 7 calendar days ending on the last visible date.
+-- Use with ONE coin selected (BTC on 2026-10-15 = $82,595.86).
+Avg Price 7-Day =
+VAR EndDate = MAX ( Dim_Date[date] )
+RETURN
+    CALCULATE (
+        AVERAGE ( Fact_Crypto_Market[current_price_usd] ),
+        DATESINPERIOD ( Dim_Date[date], EndDate, -7, DAY )
+    )
+
+-- Average price over the last 30 calendar days ending on the last visible date.
+-- 2026-09-29 has no snapshot, so the 30-day window contains 29 rows (BTC = $83,174.79).
+Avg Price 30-Day =
+VAR EndDate = MAX ( Dim_Date[date] )
+RETURN
+    CALCULATE (
+        AVERAGE ( Fact_Crypto_Market[current_price_usd] ),
+        DATESINPERIOD ( Dim_Date[date], EndDate, -30, DAY )
+    )
+
+-- Highest price of the coin inside the selected date range (BTC = $86,651 on 2026-09-21).
+Historical Highest Price =
+CALCULATE (
+    MAX ( Fact_Crypto_Market[current_price_usd] ),
+    ALLSELECTED ( Dim_Date[date] )
+)
+
+-- Lowest price of the coin inside the selected date range (BTC = $58,640 on 2026-06-30).
+Historical Lowest Price =
+CALCULATE (
+    MIN ( Fact_Crypto_Market[current_price_usd] ),
+    ALLSELECTED ( Dim_Date[date] )
+)
+
+-- Volatility measure 1: standard deviation of daily returns in the selected period.
+-- Descriptive statistic, NOT a forecast. BTC over all dates ≈ 2.03%.
+Return Volatility (Std Dev %) =
+STDEV.SX ( VALUES ( Dim_Date[date] ), [Daily Return %] )
+
+-- Volatility measure 2: average intraday range (high - low) / low * 100.
+-- BTC over all dates = 2.746%, ETH = 3.590%, SOL = 4.188%.
+Avg 24h Volatility % =
+AVERAGE ( Fact_Crypto_Market[volatility_pct_24h] )
+
+-- Rank of the coin in the current date row (1 = largest market cap).
+Current Rank =
+AVERAGE ( Fact_Crypto_Market[rank] )
+
+-- Rank of the same coin on the previous calendar day.
+Previous Day Rank =
+CALCULATE (
+    AVERAGE ( Fact_Crypto_Market[rank] ),
+    DATEADD ( Dim_Date[date], -1, DAY )
+)
+
+-- Positive = the coin moved UP the rankings (e.g. 5 -> 3 gives +2).
+Market Rank Change =
+[Previous Day Rank] - [Current Rank]
+
+-- Optional detail-page helpers (single-coin context).
+Latest Price =
+VAR LatestDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        SUM ( Fact_Crypto_Market[current_price_usd] ),
+        Fact_Crypto_Market[date] = LatestDate
+    )
+
+Latest Market Cap =
+VAR LatestDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        SUM ( Fact_Crypto_Market[market_cap_usd] ),
+        Fact_Crypto_Market[date] = LatestDate
+    )
+
+Latest 24h Change % =
+VAR LatestDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        SUM ( Fact_Crypto_Market[price_change_pct_24h] ),
+        Fact_Crypto_Market[date] = LatestDate
+    )
+
+Latest 24h High =
+VAR LatestDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        SUM ( Fact_Crypto_Market[high_24h_usd] ),
+        Fact_Crypto_Market[date] = LatestDate
+    )
+
+Latest 24h Low =
+VAR LatestDate = [Latest Snapshot Date]
+RETURN
+    CALCULATE (
+        SUM ( Fact_Crypto_Market[low_24h_usd] ),
+        Fact_Crypto_Market[date] = LatestDate
+    )

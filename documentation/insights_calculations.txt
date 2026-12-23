@@ -1,0 +1,154 @@
+========================================================================
+BUSINESS INSIGHT CALCULATIONS (all values computed from cleaned data)
+========================================================================
+
+[1] DATASET COVERAGE
+rows=17600 dates=176 coins=143 range=2026-04-21..2026-10-15
+coins present on all dates=80
+coins that left before last date=43
+missing dates=['2026-08-27', '2026-09-29']
+
+[2] LATEST SNAPSHOT TOTALS (2026-10-15)
+coins=100 total_mcap_usd=2,798,324,382,944 total_volume_usd=185,671,555,382
+avg_change_pct=1.419 median_change_pct=0.558
+gainers=68 losers=30 unchanged=2 nodata=0
+highest_price=BTC 82,325.00 | lowest_price=HTX 1.650e-06
+best_performer=AKE 17.28% | worst_performer=BTW -14.13%
+
+[3] MARKET DOMINANCE / CONCENTRATION (latest)
+  #1 BTC        mcap_bn=1,654.64 share=59.13% cum=59.13%
+  #2 ETH        mcap_bn=300.35 share=10.73% cum=69.86%
+  #3 USDT       mcap_bn=183.88 share=6.57% cum=76.43%
+  #4 BNB        mcap_bn=97.37 share=3.48% cum=79.91%
+  #5 XRP        mcap_bn=84.69 share=3.03% cum=82.94%
+top10 share=90.53% | top3 share=76.43% | BTC+ETH=69.86%
+top10-50 share=7.35% | ranks 51-100 share=2.11%
+HHI (0-10000)=3692.4
+coins needed to reach 50% of mcap=1
+
+[4] MARKET CHANGE OVER THE PERIOD
+first_mcap=2,554,511,598,674 last_mcap=2,798,324,382,944 change_pct=9.54%
+peak_mcap=2,964,204,322,019 on 2026-09-21 | trough_mcap=2,071,641,791,661 on 2026-06-30
+peak_volume=371,300,926,082 on 2026-06-04 | avg_daily_volume=129,270,376,295
+
+[5] TOP & WORST PRICE PERFORMERS (coins on both first and last date)
+comparable coins=87
+top 10 gains:
+  ZEC      309.39 -> 1239.19  +300.53%
+  NEAR     1.35 -> 5.37  +297.78%
+  QNT      72.74 -> 208.35  +186.43%
+  PUMP     0.00181134 -> 0.00459549  +153.71%
+  UNI      3.2 -> 7.45  +132.81%
+  HYPE     38.96 -> 82.22  +111.04%
+  WLD      0.258998 -> 0.505025  +94.99%
+  JUP      0.167911 -> 0.311866  +85.73%
+  ENA      0.110222 -> 0.203674  +84.79%
+  ONDO     0.253582 -> 0.466361  +83.91%
+worst 10 declines:
+  M        4.26 -> 0.816874  -80.82%
+  PI       0.166921 -> 0.079394  -52.44%
+  BCH      441.95 -> 279.53  -36.75%
+  CC       0.152677 -> 0.106497  -30.25%
+  WLFI     0.078359 -> 0.057027  -27.22%
+  CRO      0.06947 -> 0.058302  -16.08%
+  MNT      0.62342 -> 0.52826  -15.26%
+  SHIB     6e-06 -> 5.15e-06  -14.17%
+  DOGE     0.093797 -> 0.081665  -12.93%
+  LEO      10.35 -> 9.03  -12.75%
+coins up=52 down=33 of 87
+
+[6] TRADING VOLUME (latest)
+  USDT     volume_bn=75.13 mcap_bn=183.88 ratio=0.4086
+  BTC      volume_bn=40.76 mcap_bn=1,654.64 ratio=0.0246
+  USDC     volume_bn=22.84 mcap_bn=72.61 ratio=0.3145
+  ETH      volume_bn=20.16 mcap_bn=300.35 ratio=0.0671
+  SOL      volume_bn=4.31 mcap_bn=62.41 ratio=0.0690
+top 3 coins volume share=74.7%
+highest volume/mcap ratio (vol>0, latest):
+  STRK     ratio=0.6843 change=+16.93%
+  USDT     ratio=0.4086 change=-0.00%
+  USD1     ratio=0.3362 change=-0.00%
+  USDC     ratio=0.3145 change=-0.01%
+  PYTH     ratio=0.2502 change=+9.23%
+  INJ      ratio=0.2468 change=+10.87%
+  SUI      ratio=0.2429 change=+1.48%
+  USDG     ratio=0.2324 change=+0.01%
+coins with zero volume latest: ['USYC', 'BUIDL', 'EURSAFO', 'BCAP', 'USTB']
+zero-volume rows overall: 1155 across 9 coins
+
+[7] VOLUME vs MARKET CAP CORRELATION
+all rows (n=17600) Pearson r(volume, mcap)=0.537 | Spearman rho=0.580
+all rows, volume>0 (n=16445) Pearson r=0.536 | log-log r=0.642 | slope=1.05
+latest snapshot all n=100: Pearson r=0.566 | Spearman rho=0.539
+latest snapshot volume>0 n=95: Pearson r=0.565 | log-log r=0.647 | Spearman rho=0.547
+
+[8] MONTHLY SEASONALITY
+  2026-04: days=10 avg_change=-0.041% gainers=449 losers=520
+  2026-05: days=31 avg_change=+0.266% gainers=1478 losers=1499
+  2026-06: days=30 avg_change=-0.102% gainers=1332 losers=1563
+  2026-07: days=31 avg_change=+0.215% gainers=1404 losers=1416
+  2026-08: days=30 avg_change=+0.424% gainers=1231 losers=1163
+  2026-09: days=29 avg_change=+0.864% gainers=1493 losers=1318
+  2026-10: days=15 avg_change=-0.278% gainers=681 losers=781
+
+[9] VOLATILITY (avg 24h range %, min 30 valid days)
+highest avg volatility:
+  LAB      days=39 avg_vol=51.09% max=328.43% avg_change=+4.92%
+  BEAT     days=62 avg_vol=30.60% max=123.16% avg_change=+3.32%
+  BTW      days=65 avg_vol=26.76% max=115.44% avg_change=+3.63%
+  M        days=176 avg_vol=13.32% max=442.02% avg_change=-0.39%
+  HASH     days=54 avg_vol=13.20% max=31.77% avg_change=+1.85%
+  DEXE     days=83 avg_vol=12.29% max=41.81% avg_change=+1.50%
+  VVV      days=155 avg_vol=11.06% max=45.41% avg_change=+0.75%
+  TRUMP    days=40 avg_vol=11.00% max=105.71% avg_change=+0.58%
+lowest avg volatility:
+  BUIDL    days=176 avg_vol=0.000%
+  OUSG     days=39 avg_vol=0.009%
+  USTB     days=176 avg_vol=0.009%
+  JAAA     days=105 avg_vol=0.012%
+  JTRSY    days=132 avg_vol=0.014%
+  USYC     days=110 avg_vol=0.016%
+  USDGO    days=110 avg_vol=0.038%
+  USDT     days=176 avg_vol=0.039%
+overall mean volatility_pct_24h=4.712% | median=3.190%
+
+[10] RANKING CHANGES (first vs last date)
+biggest improvements:
+  QNT      67 -> 37 (+30)
+  ENA      71 -> 41 (+30)
+  NEAR     47 -> 19 (+28)
+  WLD      79 -> 51 (+28)
+  UNI      44 -> 25 (+19)
+  PUMP     66 -> 49 (+17)
+biggest declines:
+  M        17 -> 54 (-37)
+  PI       49 -> 84 (-35)
+  WLFI     38 -> 56 (-18)
+  SKY      45 -> 63 (-18)
+  MNT      43 -> 58 (-15)
+  PAXG     41 -> 55 (-14)
+coins present on both dates=87 | coins changed rank=77 | left top100 since first date=13 | new on last date=13 | unique ids not on both endpoint dates=56
+coins with 176 days in top10: ['BNB', 'BTC', 'ETH', 'FIGR_HELOC', 'SOL', 'TRX', 'USDC', 'USDT', 'XRP']
+
+[11] MARKET CAP TIERS & BREADTH (latest)
+                     coins   mcap_bn  avg_change
+market_cap_category                             
+Large Cap               11   447.375       1.257
+Mega Cap                 3  2138.875       0.789
+Mid Cap                 65   195.341       0.810
+Small Cap               21    16.733       3.479
+
+[12] HISTORICAL EXTREMES FOR MAJOR COINS
+  BTC   first=74976 last=82325 (+9.80%) | high=86651 on 2026-09-21 | low=58640 on 2026-06-30 | days=176
+  ETH   first=2294.25 last=2459.09 (+7.18%) | high=2767.76 on 2026-09-21 | low=1554.42 on 2026-06-05 | days=176
+  USDT  first=1 last=0.999133 (-0.09%) | high=1 on 2026-04-21 | low=0.99806 on 2026-06-18 | days=176
+  BNB   first=626.19 last=731.17 (+16.76%) | high=803.6 on 2026-09-21 | low=546.63 on 2026-06-30 | days=176
+  XRP   first=1.42 last=1.34 (-5.63%) | high=1.58 on 2026-09-22 | low=0.997747 on 2026-08-16 | days=176
+  SOL   first=84.52 last=105.89 (+25.28%) | high=122.85 on 2026-09-27 | low=61.68 on 2026-06-06 | days=176
+  ZEC   first=309.39 last=1239.19 (+300.53%) | high=1607.4 on 2026-09-27 | low=309.39 on 2026-04-21 | days=176
+
+[13] DATA QUALITY COUNTS
+null price_change_pct_24h=78 coins={'USYC': 50, 'JTRSY': 16, 'FIGR_HELOC': 12}
+invalid high/low (null)=93 coins={'USYC': 66, 'JTRSY': 16, 'EUTBL': 6, 'FIGR_HELOC': 4, 'EURSAFO': 1}
+price_outside_range=618 coins=109
+unchanged pct=0 rows=1194 | high_low_valid=False rows=93

@@ -1,0 +1,49 @@
+{
+  "id": 0,
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY19SU12",
+            "path": "BaseThemes/CY19SU12.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "pods": [
+    {
+      "boundSection": "ReportSectiond7f83e55b6035feb9fcb",
+      "config": "{}",
+      "name": "Pod1"
+    },
+    {
+      "boundSection": "ReportSection61f33dcc59235ec183e8",
+      "config": "{}",
+      "name": "Pod2"
+    },
+    {
+      "boundSection": "ReportSection438fc15920e35217aa12",
+      "config": "{}",
+      "name": "Pod3"
+    },
+    {
+      "boundSection": "ReportSectionb4c28257414457ecaa12",
+      "config": "{}",
+      "name": "Pod4"
+    },
+    {
+      "boundSection": "ReportSection4b2aa4b392395030be81",
+      "config": "{\"acceptsFilterContext\":1}",
+      "name": "Pod5",
+      "parameters": "[{\"name\": \"Param_Filter1\", \"boundFilter\": \"Filter1\", \"fieldExpr\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Dim_Cryptocurrency\"}}, \"Property\": \"symbol\"}}}]",
+      "type": 1
+    }
+  ]
+}

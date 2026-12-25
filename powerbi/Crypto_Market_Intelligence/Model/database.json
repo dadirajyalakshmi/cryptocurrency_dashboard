@@ -1,0 +1,1247 @@
+{
+  "name": "Crypto_Market_Intelligence",
+  "compatibilityLevel": 1550,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Dim_Date",
+        "lineageTag": "5a4a7992-2370-4cbc-90d2-bbf38ceb5ff9",
+        "description": "Calendar dimension: 178 consecutive days (21 Apr - 15 Oct 2026); 2 days have no source snapshot.",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "isKey": true,
+            "sourceColumn": "date",
+            "formatString": "Short Date",
+            "lineageTag": "63b382e4-d82e-495c-be54-fadba12a40c4",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "formatString": "0",
+            "lineageTag": "889374a7-fdfb-45f6-a08e-77bc6cef1299",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "quarter",
+            "dataType": "string",
+            "sourceColumn": "quarter",
+            "lineageTag": "ee9bc1e7-e2e7-4372-805a-cf0f20ec0a5f",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "month",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "month",
+            "formatString": "0",
+            "lineageTag": "d8d487b9-916e-429d-ab69-15cbc596603b",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "sourceColumn": "month_name",
+            "sortByColumn": "month",
+            "lineageTag": "d3342754-6e77-4f08-b353-3389a146c031",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "day",
+            "dataType": "int64",
+            "sourceColumn": "day",
+            "formatString": "0",
+            "lineageTag": "7813695e-9e5e-46b6-b2c6-4cd4353b0726",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "weekday",
+            "dataType": "string",
+            "sourceColumn": "weekday",
+            "lineageTag": "6c018596-baab-490a-a684-bd721d9ea6e6",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "weekday_num",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "weekday_num",
+            "formatString": "0",
+            "lineageTag": "b0a4cfc0-d442-4535-8cf9-5aaa0e9ae0e2",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "boolean",
+            "sourceColumn": "is_weekend",
+            "lineageTag": "a63ac403-beca-4b68-a569-48f265e2f13b",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "has_data",
+            "dataType": "boolean",
+            "sourceColumn": "has_data",
+            "lineageTag": "e33e491e-48a6-40ac-a7af-2c53582a46c8",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Date-cd45a129-d96e-424c-812e-2c4df4b7b1dc",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\dim_date.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"date\", type date}, {\"year\", Int64.Type}, {\"quarter\", type text}, {\"month\", Int64.Type}, {\"month_name\", type text}, {\"day\", Int64.Type}, {\"weekday\", type text}, {\"weekday_num\", Int64.Type}}),",
+                "    BoolTyped = Table.TransformColumns(Typed, {{\"is_weekend\", each Logical.FromText(Text.Lower(Text.From(_))), type logical}, {\"has_data\", each Logical.FromText(Text.Lower(Text.From(_))), type logical}})",
+                "in",
+                "    BoolTyped"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Dim_Cryptocurrency",
+        "lineageTag": "9425189d-b43f-4bb0-91d7-e46601725def",
+        "description": "One row per cryptocurrency ever seen in the daily top 100 (143 coins).",
+        "columns": [
+          {
+            "name": "crypto_id",
+            "dataType": "string",
+            "isKey": true,
+            "sourceColumn": "crypto_id",
+            "lineageTag": "371196f1-16a8-43bd-8b7b-abe07593ab96",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "symbol",
+            "dataType": "string",
+            "sourceColumn": "symbol",
+            "lineageTag": "cc7e3b19-077f-4606-abb0-164a091c3deb",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "name",
+            "dataType": "string",
+            "sourceColumn": "name",
+            "lineageTag": "ca6293cd-3dd1-4146-8323-6e90fc7c2152",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "last_seen_rank",
+            "dataType": "int64",
+            "sourceColumn": "last_seen_rank",
+            "formatString": "#,0",
+            "lineageTag": "37134534-af39-4307-87b8-01bf09f6ab0d",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "rank_category",
+            "dataType": "string",
+            "sourceColumn": "rank_category",
+            "lineageTag": "b4edcac4-2ca7-4436-a729-ed46ed905f02",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "first_seen_date",
+            "dataType": "dateTime",
+            "sourceColumn": "first_seen_date",
+            "formatString": "Short Date",
+            "lineageTag": "51a14482-3ed6-4eb0-b6ec-c34edaab7715",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "last_seen_date",
+            "dataType": "dateTime",
+            "sourceColumn": "last_seen_date",
+            "formatString": "Short Date",
+            "lineageTag": "b72b0788-a1cd-45f8-a25f-b7b9a153431b",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "days_present",
+            "dataType": "int64",
+            "sourceColumn": "days_present",
+            "formatString": "#,0",
+            "lineageTag": "823f12c1-1f90-4c40-8f32-83dc341f38af",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Cryptocurrency-56f3d347-c6cc-4561-acbd-9b76b67b118f",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\dim_cryptocurrency.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"crypto_id\", type text}, {\"symbol\", type text}, {\"name\", type text}, {\"last_seen_rank\", Int64.Type}, {\"rank_category\", type text}, {\"first_seen_date\", type date}, {\"last_seen_date\", type date}, {\"days_present\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Fact_Crypto_Market",
+        "lineageTag": "6a6052d4-a68e-4593-a448-59185861e20e",
+        "description": "Daily top-100 snapshot: one row per coin per date (17,600 rows = 176 dates x 100 coins).",
+        "columns": [
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "sourceColumn": "date",
+            "formatString": "Short Date",
+            "lineageTag": "fdc699e1-bd05-4467-806c-e9ade07740cf",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "crypto_id",
+            "dataType": "string",
+            "sourceColumn": "crypto_id",
+            "lineageTag": "c1f8e5d3-c039-429f-9678-d94d94eb2270",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "current_price_usd",
+            "dataType": "double",
+            "sourceColumn": "current_price_usd",
+            "formatString": "$#,0.00####",
+            "lineageTag": "8096e2ff-6890-4f86-b5a1-f155de00c14d",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "market_cap_usd",
+            "dataType": "int64",
+            "sourceColumn": "market_cap_usd",
+            "formatString": "$#,0",
+            "lineageTag": "ee8c83a4-ab06-4234-aa91-4422b1d80ee0",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "trading_volume_usd",
+            "dataType": "double",
+            "sourceColumn": "trading_volume_usd",
+            "formatString": "$#,0",
+            "lineageTag": "4898559e-c4f5-407b-a7be-3c11b75c6f61",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "high_24h_usd",
+            "dataType": "double",
+            "sourceColumn": "high_24h_usd",
+            "formatString": "$#,0.00####",
+            "lineageTag": "a5b6f8ad-6a2e-4594-a5f4-b87142edb816",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "low_24h_usd",
+            "dataType": "double",
+            "sourceColumn": "low_24h_usd",
+            "formatString": "$#,0.00####",
+            "lineageTag": "e7b75cc5-1e0e-459e-b701-cd7c8c500930",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "price_range_24h_usd",
+            "dataType": "double",
+            "sourceColumn": "price_range_24h_usd",
+            "formatString": "$#,0.00####",
+            "lineageTag": "23c70e18-b5aa-4557-b40b-63c214ed4484",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "price_change_pct_24h",
+            "dataType": "double",
+            "sourceColumn": "price_change_pct_24h",
+            "formatString": "+0.00\"%\";-0.00\"%\";0.00\"%\"",
+            "lineageTag": "c1da50bf-ed2c-4662-a021-8779590437eb",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "volume_market_cap_ratio",
+            "dataType": "double",
+            "sourceColumn": "volume_market_cap_ratio",
+            "formatString": "0.0000",
+            "lineageTag": "22bd36d3-736e-4870-a859-98b8940b8ba5",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "volatility_pct_24h",
+            "dataType": "double",
+            "sourceColumn": "volatility_pct_24h",
+            "formatString": "0.00\"%\"",
+            "lineageTag": "09c63374-b3f6-4e95-a5e2-dbc2df73bd47",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "rank",
+            "dataType": "int64",
+            "sourceColumn": "rank",
+            "formatString": "#,0",
+            "lineageTag": "079f7fb1-2d7a-4cf5-9dd0-42ea18d029e3",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "rank_category",
+            "dataType": "string",
+            "sourceColumn": "rank_category",
+            "lineageTag": "31ea1ab5-95c4-4373-908c-a8b44fbda0e5",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "price_change_category",
+            "dataType": "string",
+            "sourceColumn": "price_change_category",
+            "lineageTag": "d202d755-7b1b-45f6-af2d-7e46905c9e80",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "market_cap_category",
+            "dataType": "string",
+            "sourceColumn": "market_cap_category",
+            "lineageTag": "704cae67-e500-440a-934a-981c0c2d66f3",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "volatility_category",
+            "dataType": "string",
+            "sourceColumn": "volatility_category",
+            "lineageTag": "cd000769-5c3a-4b00-9ef3-09515dfb077a",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "high_low_valid",
+            "dataType": "boolean",
+            "sourceColumn": "high_low_valid",
+            "lineageTag": "96dda130-e14b-41f4-b4b3-54b706d91a34",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "price_outside_range",
+            "dataType": "boolean",
+            "sourceColumn": "price_outside_range",
+            "lineageTag": "4bcf765a-4459-4e96-9952-66954d55d9ed",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "last_updated_utc",
+            "dataType": "dateTime",
+            "sourceColumn": "last_updated_utc",
+            "lineageTag": "118c9fbd-2db1-4f51-a45a-7fefb30541c3",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact_Crypto_Market-f5c845e7-a9ce-4934-9209-8e7c1f7dc8d3",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\fact_crypto_market.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"date\", type date}, {\"crypto_id\", type text}, {\"current_price_usd\", type number}, {\"market_cap_usd\", Int64.Type}, {\"trading_volume_usd\", type number}, {\"high_24h_usd\", type number}, {\"low_24h_usd\", type number}, {\"price_range_24h_usd\", type number}, {\"price_change_pct_24h\", type number}, {\"volume_market_cap_ratio\", type number}, {\"volatility_pct_24h\", type number}, {\"rank\", Int64.Type}, {\"rank_category\", type text}, {\"price_change_category\", type text}, {\"market_cap_category\", type text}, {\"volatility_category\", type text}, {\"last_updated_utc\", type datetime}}),",
+                "    BoolTyped = Table.TransformColumns(Typed, {{\"high_low_valid\", each Logical.FromText(Text.Lower(Text.From(_))), type logical}, {\"price_outside_range\", each Logical.FromText(Text.Lower(Text.From(_))), type logical}})",
+                "in",
+                "    BoolTyped"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "_Measures",
+        "lineageTag": "dcde0960-9f50-43df-8005-3aac1dfd330c",
+        "description": "Measure holder table. Hidden helper column Dummy; all DAX measures live here.",
+        "isHidden": true,
+        "columns": [
+          {
+            "name": "Dummy",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "Dummy",
+            "lineageTag": "9cf190a6-9983-4440-827b-b3d8568eeb89",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures-32353fc9-b450-4b9c-b98b-5a502d4492f7",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [Dummy = text], {{\"\"}})",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Latest Snapshot Date",
+            "expression": "MAX ( Fact_Crypto_Market[date] )",
+            "formatString": "dd mmm yyyy",
+            "lineageTag": "4e4ec2ff-36ac-4625-b42c-afb936c9ad91",
+            "displayFolder": "00 Helpers"
+          },
+          {
+            "name": "Last Data Refresh (UTC)",
+            "expression": "MAX ( Fact_Crypto_Market[last_updated_utc] )",
+            "formatString": "dd mmm yyyy HH:nn",
+            "lineageTag": "d50bfd6f-bc51-47dd-bc07-dba0ca89de24",
+            "displayFolder": "00 Helpers"
+          },
+          {
+            "name": "Last Data Refresh Label",
+            "expression": "\"Last refreshed: \"\n    & FORMAT ( MAX ( Fact_Crypto_Market[last_updated_utc] ), \"dd mmm yyyy HH:nn\" )\n    & \" UTC\"",
+            "lineageTag": "9ab3fb53-5668-4564-8e70-2b1c2c5229fa",
+            "displayFolder": "00 Helpers"
+          },
+          {
+            "name": "Selected Cryptocurrency",
+            "expression": "SELECTEDVALUE ( Dim_Cryptocurrency[name], \"All Cryptocurrencies\" )",
+            "lineageTag": "0e788c51-555e-476b-a551-5e0af04b6ec1",
+            "displayFolder": "00 Helpers"
+          },
+          {
+            "name": "Dynamic Title - Top 10 Market Cap",
+            "expression": "\"Top 10 Cryptocurrencies by Market Cap — \"\n    & FORMAT ( [Latest Snapshot Date], \"dd mmm yyyy\" )",
+            "lineageTag": "97883604-2a86-4ce0-aaf3-6b4dd063ca01",
+            "displayFolder": "00 Helpers"
+          },
+          {
+            "name": "Missing Source Dates",
+            "expression": "CALCULATE (\n    COUNTROWS ( Dim_Date ),\n    Dim_Date[has_data] = FALSE\n)",
+            "formatString": "#,0",
+            "lineageTag": "9b7e2930-c6db-4d98-85e7-fee5e63d1fe1",
+            "displayFolder": "00 Helpers"
+          },
+          {
+            "name": "Total Cryptocurrencies",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nRETURN\n    CALCULATE (\n        DISTINCTCOUNT ( Fact_Crypto_Market[crypto_id] ),\n        Fact_Crypto_Market[date] = LatestDate\n    )",
+            "formatString": "#,0",
+            "lineageTag": "c6f284ab-8998-4847-8d2a-c9c410989cea",
+            "displayFolder": "01 Snapshot KPIs"
+          },
+          {
+            "name": "Total Market Capitalization",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nRETURN\n    CALCULATE (\n        SUM ( Fact_Crypto_Market[market_cap_usd] ),\n        Fact_Crypto_Market[date] = LatestDate\n    )",
+            "formatString": "$#,0.00",
+            "lineageTag": "caa593da-f172-4b9a-95de-10692c194488",
+            "displayFolder": "01 Snapshot KPIs"
+          },
+          {
+            "name": "Total Trading Volume",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nRETURN\n    CALCULATE (\n        SUM ( Fact_Crypto_Market[trading_volume_usd] ),\n        Fact_Crypto_Market[date] = LatestDate\n    )",
+            "formatString": "$#,0.00",
+            "lineageTag": "fac2b8f5-85c8-4ca1-9218-13784344334b",
+            "displayFolder": "01 Snapshot KPIs"
+          },
+          {
+            "name": "Average 24h Price Change",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nRETURN\n    CALCULATE (\n        AVERAGE ( Fact_Crypto_Market[price_change_pct_24h] ),\n        Fact_Crypto_Market[date] = LatestDate\n    )",
+            "formatString": "+0.00\"%\";-0.00\"%\";0.00\"%\"",
+            "lineageTag": "a1d6399e-a8e3-4d4b-b09d-54e1ba40ef9e",
+            "displayFolder": "01 Snapshot KPIs"
+          },
+          {
+            "name": "Highest Cryptocurrency Price",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nRETURN\n    CALCULATE (\n        MAX ( Fact_Crypto_Market[current_price_usd] ),\n        Fact_Crypto_Market[date] = LatestDate\n    )",
+            "formatString": "$#,0.00####",
+            "lineageTag": "32650fc9-c328-44a5-9b3f-f880cd34a3c3",
+            "displayFolder": "01 Snapshot KPIs"
+          },
+          {
+            "name": "Lowest Cryptocurrency Price",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nRETURN\n    CALCULATE (\n        MIN ( Fact_Crypto_Market[current_price_usd] ),\n        Fact_Crypto_Market[date] = LatestDate\n    )",
+            "formatString": "$#,0.00######",
+            "lineageTag": "bf53b077-3d46-4fff-8b2e-43fcb5f57a56",
+            "displayFolder": "01 Snapshot KPIs"
+          },
+          {
+            "name": "Total Market Gainers",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nRETURN\n    CALCULATE (\n        COUNTROWS ( Fact_Crypto_Market ),\n        Fact_Crypto_Market[date] = LatestDate,\n        Fact_Crypto_Market[price_change_pct_24h] > 0\n    )",
+            "formatString": "#,0",
+            "lineageTag": "77b1163e-1009-4182-a874-7c13d3562d21",
+            "displayFolder": "01 Snapshot KPIs"
+          },
+          {
+            "name": "Total Market Losers",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nRETURN\n    CALCULATE (\n        COUNTROWS ( Fact_Crypto_Market ),\n        Fact_Crypto_Market[date] = LatestDate,\n        Fact_Crypto_Market[price_change_pct_24h] < 0\n    )",
+            "formatString": "#,0",
+            "lineageTag": "7bf8e68b-e855-40c2-9498-7dc5d4f7dd0f",
+            "displayFolder": "01 Snapshot KPIs"
+          },
+          {
+            "name": "Best Performing Cryptocurrency",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nVAR BestChange =\n    CALCULATE (\n        MAX ( Fact_Crypto_Market[price_change_pct_24h] ),\n        Fact_Crypto_Market[date] = LatestDate\n    )\nVAR BestRows =\n    FILTER (\n        ALLSELECTED ( Fact_Crypto_Market ),\n        Fact_Crypto_Market[date] = LatestDate\n            && Fact_Crypto_Market[price_change_pct_24h] = BestChange\n    )\nRETURN\n    CONCATENATEX ( BestRows, RELATED ( Dim_Cryptocurrency[symbol] ), \", \" )",
+            "lineageTag": "9c2330b4-e92a-4e41-a4be-b995b3d2d7ee",
+            "displayFolder": "01 Snapshot KPIs"
+          },
+          {
+            "name": "Worst Performing Cryptocurrency",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nVAR WorstChange =\n    CALCULATE (\n        MIN ( Fact_Crypto_Market[price_change_pct_24h] ),\n        Fact_Crypto_Market[date] = LatestDate\n    )\nVAR WorstRows =\n    FILTER (\n        ALLSELECTED ( Fact_Crypto_Market ),\n        Fact_Crypto_Market[date] = LatestDate\n            && Fact_Crypto_Market[price_change_pct_24h] = WorstChange\n    )\nRETURN\n    CONCATENATEX ( WorstRows, RELATED ( Dim_Cryptocurrency[symbol] ), \", \" )",
+            "lineageTag": "fd6e4e93-451c-4e2c-a575-e78018e98273",
+            "displayFolder": "01 Snapshot KPIs"
+          },
+          {
+            "name": "Best Performer 24h Change %",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nRETURN\n    CALCULATE (\n        MAX ( Fact_Crypto_Market[price_change_pct_24h] ),\n        Fact_Crypto_Market[date] = LatestDate\n    )",
+            "formatString": "+0.00\"%\";-0.00\"%\";0.00\"%\"",
+            "lineageTag": "5acb747c-334d-40b6-b2fb-53f580318b70",
+            "displayFolder": "01 Snapshot KPIs"
+          },
+          {
+            "name": "Worst Performer 24h Change %",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nRETURN\n    CALCULATE (\n        MIN ( Fact_Crypto_Market[price_change_pct_24h] ),\n        Fact_Crypto_Market[date] = LatestDate\n    )",
+            "formatString": "+0.00\"%\";-0.00\"%\";0.00\"%\"",
+            "lineageTag": "65fe1000-07a1-4d34-85f6-ff5e851a1723",
+            "displayFolder": "01 Snapshot KPIs"
+          },
+          {
+            "name": "Market Capitalization Dominance %",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nVAR CoinMarketCap =\n    CALCULATE (\n        SUM ( Fact_Crypto_Market[market_cap_usd] ),\n        Fact_Crypto_Market[date] = LatestDate\n    )\nVAR TotalMarketCap =\n    CALCULATE (\n        SUM ( Fact_Crypto_Market[market_cap_usd] ),\n        Fact_Crypto_Market[date] = LatestDate,\n        ALL ( Dim_Cryptocurrency ),\n        ALL ( Fact_Crypto_Market[rank_category] )\n    )\nRETURN\n    DIVIDE ( CoinMarketCap, TotalMarketCap )",
+            "formatString": "0.00%",
+            "lineageTag": "9c3d60ab-2254-4613-895e-f027232002b6",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Trading Volume Share %",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nVAR CoinVolume =\n    CALCULATE (\n        SUM ( Fact_Crypto_Market[trading_volume_usd] ),\n        Fact_Crypto_Market[date] = LatestDate\n    )\nVAR TotalVolume =\n    CALCULATE (\n        SUM ( Fact_Crypto_Market[trading_volume_usd] ),\n        Fact_Crypto_Market[date] = LatestDate,\n        ALL ( Dim_Cryptocurrency ),\n        ALL ( Fact_Crypto_Market[rank_category] )\n    )\nRETURN\n    DIVIDE ( CoinVolume, TotalVolume )",
+            "formatString": "0.00%",
+            "lineageTag": "aa7352d9-3f5b-4feb-8274-79bee1d2a1a3",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Volume-to-Market-Cap Ratio",
+            "expression": "DIVIDE ( [Total Trading Volume], [Total Market Capitalization] )",
+            "formatString": "0.00%",
+            "lineageTag": "aa5bbe70-dc36-46d2-ab98-9ee704e5c70d",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Previous Day Price",
+            "expression": "VAR AnchorDate = MAX ( Dim_Date[date] )\nVAR PrevDate =\n    CALCULATE ( MAX ( Dim_Date[date] ), Dim_Date[date] < AnchorDate )\nRETURN\n    CALCULATE (\n        SUM ( Fact_Crypto_Market[current_price_usd] ),\n        Dim_Date[date] = PrevDate\n    )",
+            "formatString": "$#,0.00####",
+            "lineageTag": "98dba7ee-d10a-4abb-beca-aaa85e620524",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Daily Price Change",
+            "expression": "VAR LatestP = [Latest Price]\nVAR PrevP = [Previous Day Price]\nRETURN\n    IF (\n        NOT ISBLANK ( LatestP ) && NOT ISBLANK ( PrevP ),\n        LatestP - PrevP\n    )",
+            "formatString": "$#,0.00;-$#,0.00;$#,0.00",
+            "lineageTag": "19fb9428-2f36-4372-ad11-b09124d427f1",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Daily Return %",
+            "expression": "DIVIDE ( [Daily Price Change], [Previous Day Price] )",
+            "formatString": "+0.00%;-0.00%;0.00%",
+            "lineageTag": "5540b62f-9bb1-4ef9-aa2d-30d30226357d",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Avg Price 7-Day",
+            "expression": "VAR EndDate = MAX ( Dim_Date[date] )\nRETURN\n    CALCULATE (\n        AVERAGE ( Fact_Crypto_Market[current_price_usd] ),\n        DATESINPERIOD ( Dim_Date[date], EndDate, -7, DAY )\n    )",
+            "formatString": "$#,0.00####",
+            "lineageTag": "af1d98fc-9b84-4c56-bfbb-51e5340f4b38",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Avg Price 30-Day",
+            "expression": "VAR EndDate = MAX ( Dim_Date[date] )\nRETURN\n    CALCULATE (\n        AVERAGE ( Fact_Crypto_Market[current_price_usd] ),\n        DATESINPERIOD ( Dim_Date[date], EndDate, -30, DAY )\n    )",
+            "formatString": "$#,0.00####",
+            "lineageTag": "8ff5d517-df88-4842-93ce-a7b19aca10fb",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Historical Highest Price",
+            "expression": "CALCULATE (\n    MAX ( Fact_Crypto_Market[current_price_usd] ),\n    ALLSELECTED ( Dim_Date[date] )\n)",
+            "formatString": "$#,0.00####",
+            "lineageTag": "7a6e20bb-ffaf-445a-8c09-de980139cb7b",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Historical Lowest Price",
+            "expression": "CALCULATE (\n    MIN ( Fact_Crypto_Market[current_price_usd] ),\n    ALLSELECTED ( Dim_Date[date] )\n)",
+            "formatString": "$#,0.00######",
+            "lineageTag": "45ab48b3-57a3-4cb2-a030-ed31764e26d8",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Return Volatility (Std Dev %)",
+            "expression": "STDEVX.S ( VALUES ( Dim_Date[date] ), [Daily Return %] ) * 100",
+            "formatString": "0.00\"%\"",
+            "lineageTag": "b0975334-0f85-4daa-a3b8-823e2ced9e2f",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Avg 24h Volatility %",
+            "expression": "AVERAGE ( Fact_Crypto_Market[volatility_pct_24h] )",
+            "formatString": "0.00\"%\"",
+            "lineageTag": "a00bd51f-8ea7-44a9-b3c7-6029897729a8",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Current Rank",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nRETURN\n    CALCULATE (\n        AVERAGE ( Fact_Crypto_Market[rank] ),\n        Fact_Crypto_Market[date] = LatestDate\n    )",
+            "formatString": "#,0",
+            "lineageTag": "caa668c6-c067-4c1f-bf26-500390408969",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Previous Day Rank",
+            "expression": "VAR AnchorDate = MAX ( Dim_Date[date] )\nVAR PrevDate =\n    CALCULATE ( MAX ( Dim_Date[date] ), Dim_Date[date] < AnchorDate )\nRETURN\n    CALCULATE (\n        AVERAGE ( Fact_Crypto_Market[rank] ),\n        Dim_Date[date] = PrevDate\n    )",
+            "formatString": "#,0",
+            "lineageTag": "35076d84-8cad-4f55-9c48-16817c97d357",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Market Rank Change",
+            "expression": "[Previous Day Rank] - [Current Rank]",
+            "formatString": "+0;-0;0",
+            "lineageTag": "1823fde8-3c15-4bfc-98b8-6f338e2f892d",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Latest Price",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nRETURN\n    CALCULATE (\n        SUM ( Fact_Crypto_Market[current_price_usd] ),\n        Fact_Crypto_Market[date] = LatestDate\n    )",
+            "formatString": "$#,0.00####",
+            "lineageTag": "25346fd4-1cd0-4e80-bc4d-f6ea3c9768e5",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Latest Market Cap",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nRETURN\n    CALCULATE (\n        SUM ( Fact_Crypto_Market[market_cap_usd] ),\n        Fact_Crypto_Market[date] = LatestDate\n    )",
+            "formatString": "$#,0.00",
+            "lineageTag": "70f9dc46-e9fc-488f-8b1e-c9acbb8732b2",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Latest 24h Change %",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nRETURN\n    CALCULATE (\n        SUM ( Fact_Crypto_Market[price_change_pct_24h] ),\n        Fact_Crypto_Market[date] = LatestDate\n    )",
+            "formatString": "+0.00\"%\";-0.00\"%\";0.00\"%\"",
+            "lineageTag": "1ef3f1f9-f82b-4e04-bb78-e5965c5d0e97",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Latest 24h High",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nRETURN\n    CALCULATE (\n        SUM ( Fact_Crypto_Market[high_24h_usd] ),\n        Fact_Crypto_Market[date] = LatestDate\n    )",
+            "formatString": "$#,0.00####",
+            "lineageTag": "9943e52f-ab8d-4c7a-b5e3-176ecff3bdbf",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Latest 24h Low",
+            "expression": "VAR LatestDate = [Latest Snapshot Date]\nRETURN\n    CALCULATE (\n        SUM ( Fact_Crypto_Market[low_24h_usd] ),\n        Fact_Crypto_Market[date] = LatestDate\n    )",
+            "formatString": "$#,0.00######",
+            "lineageTag": "5fffa533-afc9-46e5-a3bc-acb2e4ac0491",
+            "displayFolder": "02 Advanced Analytics"
+          },
+          {
+            "name": "Market Breadth Label",
+            "expression": "[Total Market Gainers] & \" gainers  /  \" & [Total Market Losers] & \" losers\"",
+            "lineageTag": "72230c2a-bcb7-435c-bf89-599ecc6b55c0",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Best Performer Label",
+            "expression": "[Best Performing Cryptocurrency] & \"  \"\n    & FORMAT ( [Best Performer 24h Change %] / 100, \"+0.00%;-0.00%;0.00%\" )",
+            "lineageTag": "467a3a2a-bf49-453a-a9a7-c80f18b8b25e",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Worst Performer Label",
+            "expression": "[Worst Performing Cryptocurrency] & \"  \"\n    & FORMAT ( [Worst Performer 24h Change %] / 100, \"+0.00%;-0.00%;0.00%\" )",
+            "lineageTag": "6d011b0a-8462-4e99-b49b-3a99f748d03b",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Period Avg 24h Change %",
+            "expression": "AVERAGE ( Fact_Crypto_Market[price_change_pct_24h] )",
+            "formatString": "+0.00\"%\";-0.00\"%\";0.00\"%\"",
+            "lineageTag": "da94cd06-0cb6-4cf8-a344-5001865760b9",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Market Cap at Range Start",
+            "expression": "VAR FirstDt = MIN ( Dim_Date[date] )\nRETURN\n    CALCULATE ( [Total Market Capitalization], Dim_Date[date] = FirstDt )",
+            "formatString": "$#,0.00",
+            "lineageTag": "02b91c72-8f2e-4f37-9ca2-eef85669569f",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Market Cap at Range End",
+            "expression": "VAR LastDt = MAX ( Dim_Date[date] )\nRETURN\n    CALCULATE ( [Total Market Capitalization], Dim_Date[date] = LastDt )",
+            "formatString": "$#,0.00",
+            "lineageTag": "633be97e-2b87-4d34-9616-9c30a0069c89",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Market Cap Growth (Period) %",
+            "expression": "DIVIDE ( [Market Cap at Range End] - [Market Cap at Range Start], [Market Cap at Range Start] )",
+            "formatString": "+0.00%;-0.00%;0.00%",
+            "lineageTag": "3599965d-e8d1-4925-9c6e-427e187ae370",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Period Peak Market Cap",
+            "expression": "MAXX ( VALUES ( Dim_Date[date] ), [Total Market Capitalization] )",
+            "formatString": "$#,0.00",
+            "lineageTag": "8908b5d4-3ad5-428b-bed0-cb867e8b57b7",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Peak Market Cap Date",
+            "expression": "VAR Peak = [Period Peak Market Cap]\nRETURN\n    CONCATENATEX (\n        FILTER ( VALUES ( Dim_Date[date] ), [Total Market Capitalization] = Peak ),\n        FORMAT ( Dim_Date[date], \"dd mmm yyyy\" ),\n        \", \"\n    )",
+            "lineageTag": "dea2d207-7a2f-4e34-a1a8-0e19f2b9aa12",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Period Peak 24h Volume",
+            "expression": "MAXX ( VALUES ( Dim_Date[date] ), [Total Trading Volume] )",
+            "formatString": "$#,0.00",
+            "lineageTag": "4f9584e3-7d4d-4d98-8688-189c21e6869b",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Avg Daily Volume (Period)",
+            "expression": "AVERAGEX ( VALUES ( Dim_Date[date] ), [Total Trading Volume] )",
+            "formatString": "$#,0.00",
+            "lineageTag": "1ed60704-948b-4959-b0d6-277fedac48fd",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Period Return %",
+            "expression": "VAR VisibleMin = CALCULATE ( MIN ( Dim_Date[date] ), ALLSELECTED ( Dim_Date ) )\nVAR VisibleMax = CALCULATE ( MAX ( Dim_Date[date] ), ALLSELECTED ( Dim_Date ) )\nVAR FirstDt =\n    CALCULATE (\n        MIN ( Fact_Crypto_Market[date] ),\n        REMOVEFILTERS ( Dim_Date ),\n        Fact_Crypto_Market[date] >= VisibleMin,\n        Fact_Crypto_Market[date] <= VisibleMax\n    )\nVAR LastDt =\n    CALCULATE (\n        MAX ( Fact_Crypto_Market[date] ),\n        REMOVEFILTERS ( Dim_Date ),\n        Fact_Crypto_Market[date] >= VisibleMin,\n        Fact_Crypto_Market[date] <= VisibleMax\n    )\nVAR FirstPrice =\n    CALCULATE (\n        SUM ( Fact_Crypto_Market[current_price_usd] ),\n        REMOVEFILTERS ( Dim_Date ),\n        Fact_Crypto_Market[date] = FirstDt\n    )\nVAR LastPrice =\n    CALCULATE (\n        SUM ( Fact_Crypto_Market[current_price_usd] ),\n        REMOVEFILTERS ( Dim_Date ),\n        Fact_Crypto_Market[date] = LastDt\n    )\nRETURN\n    IF (\n        FirstDt = VisibleMin\n            && LastDt = VisibleMax\n            && NOT ISBLANK ( FirstPrice )\n            && NOT ISBLANK ( LastPrice )\n            && FirstPrice <> 0,\n        DIVIDE ( LastPrice - FirstPrice, FirstPrice )\n    )",
+            "formatString": "+0.00%;-0.00%;0.00%",
+            "lineageTag": "377984fe-6a7f-4e02-8c92-d6ebf6ce7592",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Period Rank Change",
+            "expression": "VAR VisibleMin = CALCULATE ( MIN ( Dim_Date[date] ), ALLSELECTED ( Dim_Date ) )\nVAR VisibleMax = CALCULATE ( MAX ( Dim_Date[date] ), ALLSELECTED ( Dim_Date ) )\nVAR FirstDt =\n    CALCULATE (\n        MIN ( Fact_Crypto_Market[date] ),\n        REMOVEFILTERS ( Dim_Date ),\n        Fact_Crypto_Market[date] >= VisibleMin,\n        Fact_Crypto_Market[date] <= VisibleMax\n    )\nVAR LastDt =\n    CALCULATE (\n        MAX ( Fact_Crypto_Market[date] ),\n        REMOVEFILTERS ( Dim_Date ),\n        Fact_Crypto_Market[date] >= VisibleMin,\n        Fact_Crypto_Market[date] <= VisibleMax\n    )\nVAR FirstRank =\n    CALCULATE (\n        SUM ( Fact_Crypto_Market[rank] ),\n        REMOVEFILTERS ( Dim_Date ),\n        Fact_Crypto_Market[date] = FirstDt\n    )\nVAR LastRank =\n    CALCULATE (\n        SUM ( Fact_Crypto_Market[rank] ),\n        REMOVEFILTERS ( Dim_Date ),\n        Fact_Crypto_Market[date] = LastDt\n    )\nRETURN\n    IF (\n        FirstDt = VisibleMin\n            && LastDt = VisibleMax\n            && NOT ISBLANK ( FirstRank )\n            && NOT ISBLANK ( LastRank ),\n        FirstRank - LastRank\n    )",
+            "formatString": "+0;-0;0",
+            "lineageTag": "0a55547f-e1d0-447d-926c-0b6ff41cf5f1",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Rebased Performance (Start = 100)",
+            "expression": "VAR VisibleMin = CALCULATE ( MIN ( Dim_Date[date] ), ALLSELECTED ( Dim_Date ) )\nVAR VisibleMax = CALCULATE ( MAX ( Dim_Date[date] ), ALLSELECTED ( Dim_Date ) )\nVAR FirstDt =\n    CALCULATE (\n        MIN ( Fact_Crypto_Market[date] ),\n        REMOVEFILTERS ( Dim_Date ),\n        Fact_Crypto_Market[date] >= VisibleMin,\n        Fact_Crypto_Market[date] <= VisibleMax\n    )\nVAR FirstPrice =\n    CALCULATE (\n        SUM ( Fact_Crypto_Market[current_price_usd] ),\n        REMOVEFILTERS ( Dim_Date ),\n        Fact_Crypto_Market[date] = FirstDt\n    )\nVAR CurrentPrice = SUM ( Fact_Crypto_Market[current_price_usd] )\nRETURN\n    IF (\n        NOT ISBLANK ( FirstPrice ) && FirstPrice <> 0,\n        DIVIDE ( CurrentPrice, FirstPrice ) * 100\n    )",
+            "lineageTag": "91e1b60a-5503-4b72-b11b-d288fab5bf8f",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Coins with Positive Period Return",
+            "expression": "COUNTROWS (\n    FILTER ( VALUES ( Dim_Cryptocurrency[crypto_id] ), [Period Return %] > 0 )\n)",
+            "formatString": "#,0",
+            "lineageTag": "3432176d-7855-47ed-a440-58405130b7a6",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Coins with Negative Period Return",
+            "expression": "COUNTROWS (\n    FILTER ( VALUES ( Dim_Cryptocurrency[crypto_id] ), [Period Return %] < 0 )\n)",
+            "formatString": "#,0",
+            "lineageTag": "9601feab-e304-4101-8fd5-0a4f0b2f0a5d",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Period Breadth Label",
+            "expression": "[Coins with Positive Period Return] & \" up  /  \"\n    & [Coins with Negative Period Return] & \" down\"",
+            "lineageTag": "f01afd83-6ba7-4b01-839f-25cf6970a080",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Best Period Return %",
+            "expression": "MAXX ( VALUES ( Dim_Cryptocurrency[crypto_id] ), [Period Return %] )",
+            "formatString": "+0.00%;-0.00%;0.00%",
+            "lineageTag": "be4c17bb-ad35-426d-a944-3fbc44e5ccc1",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Worst Period Return %",
+            "expression": "MINX ( VALUES ( Dim_Cryptocurrency[crypto_id] ), [Period Return %] )",
+            "formatString": "+0.00%;-0.00%;0.00%",
+            "lineageTag": "014fdb19-6789-4f32-b487-c04fe36bb5ba",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Best Period Performer",
+            "expression": "VAR CoinReturns =\n    ADDCOLUMNS (\n        VALUES ( Dim_Cryptocurrency[crypto_id] ),\n        \"@Return\", [Period Return %]\n    )\nVAR TopCoins =\n    TOPN ( 1, FILTER ( CoinReturns, NOT ISBLANK ( [@Return] ) ), [@Return], DESC )\nRETURN\n    CONCATENATEX (\n        TopCoins,\n        CALCULATE ( SELECTEDVALUE ( Dim_Cryptocurrency[symbol] ) ),\n        \", \"\n    )",
+            "lineageTag": "85036be0-3b4a-49a6-ac29-0d7236958106",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Worst Period Performer",
+            "expression": "VAR CoinReturns =\n    ADDCOLUMNS (\n        VALUES ( Dim_Cryptocurrency[crypto_id] ),\n        \"@Return\", [Period Return %]\n    )\nVAR BottomCoins =\n    TOPN ( 1, FILTER ( CoinReturns, NOT ISBLANK ( [@Return] ) ), [@Return], ASC )\nRETURN\n    CONCATENATEX (\n        BottomCoins,\n        CALCULATE ( SELECTEDVALUE ( Dim_Cryptocurrency[symbol] ) ),\n        \", \"\n    )",
+            "lineageTag": "140df62f-2071-4325-8bc2-94662701bd75",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Best Period Performer Label",
+            "expression": "[Best Period Performer] & \"  \"\n    & FORMAT ( [Best Period Return %], \"+0.00%;-0.00%;0.00%\" )",
+            "lineageTag": "8a00e3b5-4311-4be3-8d22-ecc46492e05a",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Worst Period Performer Label",
+            "expression": "[Worst Period Performer] & \"  \"\n    & FORMAT ( [Worst Period Return %], \"+0.00%;-0.00%;0.00%\" )",
+            "lineageTag": "14734d9d-4600-407b-a69b-b9cfd85ad21f",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Row Count",
+            "expression": "COUNTROWS ( Fact_Crypto_Market )",
+            "formatString": "#,0",
+            "lineageTag": "bcbb5d44-372b-4bf7-8290-a468834efadf",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Zero Volume Rows",
+            "expression": "CALCULATE (\n    COUNTROWS ( Fact_Crypto_Market ),\n    Fact_Crypto_Market[trading_volume_usd] = 0\n)",
+            "formatString": "#,0",
+            "lineageTag": "5230bc01-bfc3-4a45-8e78-9e61ba913186",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Market Avg 24h Volatility %",
+            "expression": "AVERAGE ( Fact_Crypto_Market[volatility_pct_24h] )",
+            "formatString": "0.00\"%\"",
+            "lineageTag": "8d739229-0e5c-449d-b1c0-638f71507eeb",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Highest Coin Avg Volatility %",
+            "expression": "MAXX (\n    FILTER (\n        VALUES ( Dim_Cryptocurrency[crypto_id] ),\n        CALCULATE (\n            COUNTROWS ( Fact_Crypto_Market ),\n            NOT ISBLANK ( Fact_Crypto_Market[volatility_pct_24h] )\n        ) >= 30\n    ),\n    [Avg 24h Volatility %]\n)",
+            "formatString": "0.00\"%\"",
+            "lineageTag": "25b6695c-d5ec-4ab4-aaba-5c8e169ecec3",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "Lowest Coin Avg Volatility %",
+            "expression": "MINX (\n    FILTER (\n        VALUES ( Dim_Cryptocurrency[crypto_id] ),\n        CALCULATE (\n            COUNTROWS ( Fact_Crypto_Market ),\n            NOT ISBLANK ( Fact_Crypto_Market[volatility_pct_24h] )\n        ) >= 30\n    ),\n    [Avg 24h Volatility %]\n)",
+            "formatString": "0.00\"%\"",
+            "lineageTag": "4d2159b7-8fac-4f82-9564-73f5fbafec2b",
+            "displayFolder": "03 Report Labels & Period Metrics"
+          },
+          {
+            "name": "BTC Dominance %",
+            "expression": "DIVIDE (\n    CALCULATE ( [Total Market Capitalization], Dim_Cryptocurrency[crypto_id] = \"bitcoin\" ),\n    [Total Market Capitalization]\n)",
+            "formatString": "0.00%",
+            "lineageTag": "d9f88536-9b05-48ad-83e0-d8479719b677",
+            "displayFolder": "04 Concentration"
+          },
+          {
+            "name": "BTC + ETH Dominance %",
+            "expression": "DIVIDE (\n    CALCULATE (\n        [Total Market Capitalization],\n        Dim_Cryptocurrency[crypto_id] IN { \"bitcoin\", \"ethereum\" }\n    ),\n    [Total Market Capitalization]\n)",
+            "formatString": "0.00%",
+            "lineageTag": "20697f96-ea49-4f9f-a382-54b7231b0ee9",
+            "displayFolder": "04 Concentration"
+          },
+          {
+            "name": "Top 10 Dominance %",
+            "expression": "DIVIDE (\n    CALCULATE ( [Total Market Capitalization], Fact_Crypto_Market[rank] <= 10 ),\n    [Total Market Capitalization]\n)",
+            "formatString": "0.00%",
+            "lineageTag": "d6a3e57b-5b24-4838-9546-8e3d22965905",
+            "displayFolder": "04 Concentration"
+          },
+          {
+            "name": "USDT Volume Share %",
+            "expression": "CALCULATE ( [Trading Volume Share %], Dim_Cryptocurrency[crypto_id] = \"tether\" )",
+            "formatString": "0.00%",
+            "lineageTag": "28f40866-ab83-4de1-8a1a-f4e0f33ef060",
+            "displayFolder": "04 Concentration"
+          },
+          {
+            "name": "Explorer Latest Price",
+            "expression": "IF ( HASONEVALUE ( Dim_Cryptocurrency[crypto_id] ), [Latest Price] )",
+            "lineageTag": "01cd2e6b-292a-4b6d-b37a-04fab87dc4eb",
+            "displayFolder": "04 Concentration"
+          },
+          {
+            "name": "Explorer Latest Market Cap",
+            "expression": "IF ( HASONEVALUE ( Dim_Cryptocurrency[crypto_id] ), [Latest Market Cap] )",
+            "lineageTag": "a91e7389-ff1b-4407-b1ce-fb31c508239e",
+            "displayFolder": "04 Concentration"
+          },
+          {
+            "name": "Explorer Period Return %",
+            "expression": "IF ( HASONEVALUE ( Dim_Cryptocurrency[crypto_id] ), [Period Return %] )",
+            "lineageTag": "e4fce6d9-5cb3-4091-b0a4-5fa3c9c77e8c",
+            "displayFolder": "04 Concentration"
+          },
+          {
+            "name": "Explorer Avg 24h Volatility %",
+            "expression": "IF ( HASONEVALUE ( Dim_Cryptocurrency[crypto_id] ), [Avg 24h Volatility %] )",
+            "lineageTag": "d0748c95-4229-4b15-b77e-11848feba4bb",
+            "displayFolder": "04 Concentration"
+          },
+          {
+            "name": "Explorer Price Display",
+            "expression": "VAR OneCoin = HASONEVALUE ( Dim_Cryptocurrency[crypto_id] )\nVAR v = [Explorer Latest Price]\nRETURN\n    IF (\n        NOT OneCoin,\n        \"Pick a coin\",\n        IF (\n            ISBLANK ( v ),\n            \"n/a\",\n            IF (\n                v >= 1000000000000,\n                \"$\" & FORMAT ( v / 1000000000000, \"0.00\" ) & \"T\",\n                IF (\n                    v >= 1000000000,\n                    \"$\" & FORMAT ( v / 1000000000, \"0.00\" ) & \"B\",\n                    IF (\n                        v >= 1000000,\n                        \"$\" & FORMAT ( v / 1000000, \"0.00\" ) & \"M\",\n                        IF (\n                            v >= 1000,\n                            \"$\" & FORMAT ( v / 1000, \"0.00\" ) & \"K\",\n                            \"$\" & FORMAT ( v, \"0.00##########\" )\n                        )\n                    )\n                )\n            )\n        )\n    )",
+            "lineageTag": "c8b48b55-841d-41b1-8fc8-84bb8d8eaa93",
+            "displayFolder": "04 Concentration"
+          },
+          {
+            "name": "Explorer Market Cap Display",
+            "expression": "VAR OneCoin = HASONEVALUE ( Dim_Cryptocurrency[crypto_id] )\nVAR v = [Explorer Latest Market Cap]\nRETURN\n    IF (\n        NOT OneCoin,\n        \"Pick a coin\",\n        IF (\n            ISBLANK ( v ),\n            \"n/a\",\n            IF (\n                v >= 1000000000000,\n                \"$\" & FORMAT ( v / 1000000000000, \"0.00\" ) & \"T\",\n                IF (\n                    v >= 1000000000,\n                    \"$\" & FORMAT ( v / 1000000000, \"0.00\" ) & \"B\",\n                    IF (\n                        v >= 1000000,\n                        \"$\" & FORMAT ( v / 1000000, \"0.00\" ) & \"M\",\n                        IF (\n                            v >= 1000,\n                            \"$\" & FORMAT ( v / 1000, \"0.00\" ) & \"K\",\n                            \"$\" & FORMAT ( v, \"0.00\" )\n                        )\n                    )\n                )\n            )\n        )\n    )",
+            "lineageTag": "4847cb76-f793-4a74-b13c-42de3d91d953",
+            "displayFolder": "04 Concentration"
+          },
+          {
+            "name": "Explorer Return Display",
+            "expression": "VAR OneCoin = HASONEVALUE ( Dim_Cryptocurrency[crypto_id] )\nVAR v = [Explorer Period Return %]\nRETURN\n    IF (\n        NOT OneCoin,\n        \"Pick a coin\",\n        IF ( ISBLANK ( v ), \"n/a\", FORMAT ( v, \"+0.00%;-0.00%;0.00%\" ) )\n    )",
+            "lineageTag": "9752cfd8-80d6-4f84-80b7-11aeba089cb0",
+            "displayFolder": "04 Concentration"
+          },
+          {
+            "name": "Explorer Volatility Display",
+            "expression": "VAR OneCoin = HASONEVALUE ( Dim_Cryptocurrency[crypto_id] )\nVAR v = [Explorer Avg 24h Volatility %]\nRETURN\n    IF (\n        NOT OneCoin,\n        \"Pick a coin\",\n        IF ( ISBLANK ( v ), \"n/a\", FORMAT ( v, \"0.00\" ) & \"%\" )\n    )",
+            "lineageTag": "e5edc294-bb2f-460e-8f6c-7ff0f102b48e",
+            "displayFolder": "04 Concentration"
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "c5dfe2b2-09d4-45bf-8ca1-911a909b6472",
+        "fromTable": "Fact_Crypto_Market",
+        "fromColumn": "date",
+        "toTable": "Dim_Date",
+        "toColumn": "date"
+      },
+      {
+        "name": "5987d860-0ce6-477d-9f7a-d9e8662ea1a6",
+        "fromTable": "Fact_Crypto_Market",
+        "fromColumn": "crypto_id",
+        "toTable": "Dim_Cryptocurrency",
+        "toColumn": "crypto_id"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "description": "Folder that contains fact_crypto_market.csv, dim_cryptocurrency.csv and dim_date.csv (from python/02_clean_data.py).",
+        "kind": "m",
+        "expression": "\"C:\\Users\\dadir\\OneDrive\\Desktop\\cryptocurrency_dashboard\\data\\cleaned\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "lineageTag": "9c26fb21-f1d5-4e66-8415-6478e71c2fef",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBIDesktopVersion",
+        "value": "2.161.851.0 (26.10)"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DataFolder\", \"Dim_Date\", \"Dim_Cryptocurrency\", \"Fact_Crypto_Market\", \"_Measures\"]"
+      }
+    ]
+  }
+}

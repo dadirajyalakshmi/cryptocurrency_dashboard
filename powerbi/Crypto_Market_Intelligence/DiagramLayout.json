@@ -1,0 +1,69 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 30,
+            "y": 60
+          },
+          "nodeIndex": "Dim_Date",
+          "size": {
+            "height": 300,
+            "width": 250
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 30,
+            "y": 400
+          },
+          "nodeIndex": "Dim_Cryptocurrency",
+          "size": {
+            "height": 260,
+            "width": 250
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 360,
+            "y": 60
+          },
+          "nodeIndex": "Fact_Crypto_Market",
+          "size": {
+            "height": 560,
+            "width": 270
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 710,
+            "y": 60
+          },
+          "nodeIndex": "_Measures",
+          "size": {
+            "height": 250,
+            "width": 260
+          },
+          "zIndex": 4
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 90,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

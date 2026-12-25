@@ -1,0 +1,1837 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>SQL Query Results · Crypto Market Intelligence</title>
+<link rel='icon' href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1220'/%3E%3Cpath d='M14 42 L26 30 L36 36 L50 20' fill='none' stroke='%2338BDF8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='20' r='4.5' fill='%2322C55E'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0B1220;--panel:#111B2E;--border:#1E2A44;--text:#E8EEF9;--muted:#8EA0BD;--sky:#38BDF8;--green:#22C55E;--gold:#F59E0B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,'Inter',Roboto,Helvetica,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--sky);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.site-topbar{position:sticky;top:0;z-index:60;background:rgba(11,18,32,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.site-topbar .wrap{max-width:1240px;display:flex;align-items:center;gap:16px;height:60px}
+.site-topbar .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--text);font-size:.95rem;white-space:nowrap}
+.site-topbar .brand:hover{text-decoration:none}
+.site-topbar .links{display:flex;align-items:center;gap:4px;margin-left:auto;flex-wrap:nowrap}
+.site-topbar .links a{color:var(--muted);font-size:.86rem;font-weight:500;padding:7px 11px;border-radius:8px;white-space:nowrap}
+.site-topbar .links a:hover{color:#fff;background:rgba(255,255,255,.06);text-decoration:none}
+.site-topbar .links a.on{color:#fff;background:rgba(56,189,248,.14)}
+.site-topbar .links a.gh{border:1px solid var(--border);color:var(--text);margin-left:6px}
+.site-topbar .links a.gh:hover{border-color:var(--sky)}
+@media(max-width:760px){.site-topbar .wrap{height:auto;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}.site-topbar .links{margin-left:0;overflow-x:auto;max-width:100%}}
+main.docmain{padding:34px 0 80px}
+.doc-tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.doc-tools a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:rgba(17,27,46,.7);color:#D6E0EF;font-size:.84rem;font-weight:600;padding:8px 14px;border-radius:10px}
+.doc-tools a:hover{border-color:var(--sky);color:#fff;text-decoration:none}
+/* markdown-rendered (SQL results) */
+.md{background:#0F192B;border:1px solid var(--border);border-radius:18px;padding:28px 34px 34px}
+.md h1{font-size:2rem;letter-spacing:-.02em;margin:0 0 8px;color:#fff}
+.md h2{font-size:1.2rem;margin:38px 0 10px;padding-top:22px;border-top:1px solid rgba(30,42,68,.8);color:#fff;letter-spacing:-.01em;font-family:'Cascadia Code',Consolas,monospace;font-weight:600;word-break:break-word}
+.md h3{font-size:1.02rem;color:#fff;margin:24px 0 8px}
+.md p{color:#B6C4DA;font-size:.93rem;margin:8px 0}
+.md strong{color:#fff}
+.md code{font-family:'Cascadia Code',Consolas,monospace;background:#0B1220;border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:.84em;color:#BAE6FD}
+.md pre{background:#0B1220;border:1px solid var(--border);border-radius:12px;padding:14px 16px;overflow:auto}
+.md pre code{border:0;background:transparent;padding:0}
+.md table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.85rem;display:block;overflow-x:auto}
+.md thead th{text-align:left;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:9px 14px;border-bottom:1px solid var(--border);background:rgba(9,15,28,.55);white-space:nowrap}
+.md tbody td{padding:9px 14px;border-bottom:1px solid rgba(30,42,68,.6);color:#C7D3E6;white-space:nowrap}
+.md tbody tr:hover td{background:rgba(56,189,248,.04)}
+.md hr{border:0;border-top:1px solid var(--border);margin:22px 0}
+.md blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--gold);background:rgba(245,158,11,.06);border-radius:0 10px 10px 0}
+.md blockquote p{margin:0}
+/* notebook page overrides (rendered by nbconvert) */
+body.jp-Notebook{background:var(--bg) !important;color:var(--text) !important;padding:0 !important;margin:0 !important;min-width:0 !important;overflow-x:hidden}
+body.jp-Notebook main{max-width:1180px;margin:0 auto;padding:30px 24px 70px;display:block;width:auto}
+body.jp-Notebook .jp-Cell{background:#0F192B;border:1px solid var(--border);border-radius:14px;padding:16px 22px;margin:14px 0;box-shadow:none}
+body.jp-Notebook .jp-Cell:hover{box-shadow:none;border-color:#2A3A5C}
+body.jp-Notebook .jp-InputPrompt,body.jp-Notebook .jp-OutputPrompt{display:none !important}
+body.jp-Notebook .jp-InputArea,body.jp-Notebook .jp-OutputArea{width:100% !important}
+body.jp-Notebook .jp-RenderedHTMLCommon,body.jp-Notebook .jp-RenderedHTMLCommon p,body.jp-Notebook .jp-RenderedHTMLCommon li,body.jp-Notebook .jp-RenderedText{color:#C7D3E6 !important}
+body.jp-Notebook .jp-RenderedHTMLCommon h1,body.jp-Notebook .jp-RenderedHTMLCommon h2,body.jp-Notebook .jp-RenderedHTMLCommon h3,body.jp-Notebook .jp-RenderedHTMLCommon h4{color:#fff !important;border-color:var(--border) !important;font-weight:700}
+body.jp-Notebook .jp-RenderedHTMLCommon h1{font-size:1.85rem;letter-spacing:-.02em}
+body.jp-Notebook .jp-RenderedHTMLCommon h2{font-size:1.3rem;margin-top:10px}
+body.jp-Notebook .jp-RenderedHTMLCommon h3{font-size:1.08rem}
+body.jp-Notebook .jp-RenderedHTMLCommon strong{color:#fff !important}
+body.jp-Notebook .jp-RenderedHTMLCommon a{color:var(--sky) !important}
+body.jp-Notebook .jp-RenderedHTMLCommon code,body.jp-Notebook .jp-OutputArea pre{font-family:'Cascadia Code',Consolas,monospace !important;color:#BAE6FD !important;background:#0B1220 !important;border-color:var(--border) !important;font-size:.82rem;line-height:1.55}
+body.jp-Notebook .jp-OutputArea pre{padding:12px 14px;border:1px solid var(--border);border-radius:10px;overflow-x:auto;white-space:pre}
+body.jp-Notebook .jp-RenderedHTMLCommon table{display:block;overflow-x:auto;border-collapse:collapse;font-size:.84rem;margin:10px 0}
+body.jp-Notebook .jp-RenderedHTMLCommon th{background:rgba(9,15,28,.6) !important;color:var(--muted) !important;border-color:var(--border) !important;padding:7px 12px !important;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em}
+body.jp-Notebook .jp-RenderedHTMLCommon td{color:#C7D3E6 !important;border-color:rgba(30,42,68,.7) !important;padding:7px 12px !important}
+body.jp-Notebook .jp-RenderedHTMLCommon tr:nth-child(even){background:rgba(9,15,28,.35) !important}
+body.jp-Notebook .jp-OutputArea-child{margin:8px 0}
+body.jp-Notebook .jp-RenderedImage img,body.jp-Notebook .jp-OutputArea img{max-width:100%;height:auto;border-radius:10px;border:1px solid rgba(30,42,68,.8);background:#0B1220}
+body.jp-Notebook .jp-Collapser,body.jp-Notebook .anchor-link{display:none !important}
+body.jp-Notebook .jp-Cell-outputWrapper{margin-top:8px}
+body.jp-Notebook .jp-InputArea-editor{background:#0B1220 !important;border:1px solid var(--border) !important;border-radius:10px}
+body.jp-Notebook .jp-InputArea pre,body.jp-Notebook .cm-editor,body.jp-Notebook .highlight{background:#0B1220 !important;color:#D6E0EF !important}
+/* nbconvert 7 uses highlighted code blocks */
+body.jp-Notebook .jp-InputArea .highlight pre{background:#0B1220 !important;border:1px solid var(--border);border-radius:10px;padding:12px 14px;color:#D6E0EF !important}
+body.jp-Notebook .jp-InputArea .highlight span{color:inherit}
+</style>
+</head>
+<body>
+
+<header class="site-topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg width='30' height='30' viewBox='0 0 64 64' aria-hidden='true'><rect width='64' height='64' rx='14' fill='#0F1B30' stroke='#1E2A44' stroke-width='2'/><path d='M14 42 L26 30 L36 36 L50 20' fill='none' stroke='#38BDF8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><circle cx='50' cy='20' r='4.5' fill='#22C55E'/></svg> Crypto Market Intelligence</a>
+    <nav class="links">
+      <a href="index.html">← Dashboard</a>
+      <a href="index.html#dashboard">Report pages</a>
+      <a href="eda.html" class="">EDA Notebook</a>
+      <a href="sql.html" class="on">SQL Results</a>
+      <a class="gh" href="https://github.com/dadirajyalakshmi/cryptocurrency_dashboard">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class='docmain'><div class='wrap'><div class='doc-tools'><a href='index.html'>← Back to dashboard</a><a href='files/01_create_schema.sql' download>↓ schema.sql</a><a href='files/02_analytical_queries.sql' download>↓ analytical_queries.sql</a><a href='eda.html'>EDA notebook →</a></div><article class='md'><h1>SQL Query Results</h1>
+<p>Database: <code>data/crypto_market.db</code> (SQLite) | Dialect: SQLite | Queries executed: 22</p>
+<h2>01_top_10_by_market_cap — Top 10 cryptocurrencies by market capitalisation (latest snapshot)</h2>
+<p><strong>What it does:</strong> Ranks the latest snapshot (2026-10-15) by market cap and shows price, market cap and volume in billions.</p>
+<p><strong>Rows returned:</strong> 10</p>
+<table>
+<thead>
+<tr>
+<th>rank</th>
+<th>symbol</th>
+<th>name</th>
+<th>price_usd</th>
+<th>market_cap_bn</th>
+<th>volume_bn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>BTC</td>
+<td>Bitcoin</td>
+<td>82,325</td>
+<td>1,654.64</td>
+<td>40.76</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ETH</td>
+<td>Ethereum</td>
+<td>2,459.09</td>
+<td>300.35</td>
+<td>20.16</td>
+</tr>
+<tr>
+<td>3</td>
+<td>USDT</td>
+<td>Tether</td>
+<td>0.9991</td>
+<td>183.88</td>
+<td>75.13</td>
+</tr>
+<tr>
+<td>4</td>
+<td>BNB</td>
+<td>BNB</td>
+<td>731.17</td>
+<td>97.37</td>
+<td>1.05</td>
+</tr>
+<tr>
+<td>5</td>
+<td>XRP</td>
+<td>XRP</td>
+<td>1.34</td>
+<td>84.69</td>
+<td>2.35</td>
+</tr>
+<tr>
+<td>6</td>
+<td>USDC</td>
+<td>USDC</td>
+<td>0.9996</td>
+<td>72.61</td>
+<td>22.84</td>
+</tr>
+<tr>
+<td>7</td>
+<td>SOL</td>
+<td>Solana</td>
+<td>105.89</td>
+<td>62.41</td>
+<td>4.31</td>
+</tr>
+<tr>
+<td>8</td>
+<td>TRX</td>
+<td>TRON</td>
+<td>0.3324</td>
+<td>31.58</td>
+<td>0.43</td>
+</tr>
+<tr>
+<td>9</td>
+<td>FIGR_HELOC</td>
+<td>Figure Heloc</td>
+<td>1.037</td>
+<td>24.8</td>
+<td>0.04</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ZEC</td>
+<td>Zcash</td>
+<td>1,239.19</td>
+<td>21.05</td>
+<td>1.4</td>
+</tr>
+</tbody>
+</table>
+<h2>02_top_10_by_trading_volume — Top 10 cryptocurrencies by 24h trading volume (latest snapshot)</h2>
+<p><strong>What it does:</strong> Shows which assets have the most trading activity today, independent of market cap.</p>
+<p><strong>Rows returned:</strong> 10</p>
+<table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>name</th>
+<th>volume_bn</th>
+<th>market_cap_bn</th>
+<th>volume_to_mcap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USDT</td>
+<td>Tether</td>
+<td>75.13</td>
+<td>183.88</td>
+<td>0.4086</td>
+</tr>
+<tr>
+<td>BTC</td>
+<td>Bitcoin</td>
+<td>40.76</td>
+<td>1,654.64</td>
+<td>0.0246</td>
+</tr>
+<tr>
+<td>USDC</td>
+<td>USDC</td>
+<td>22.84</td>
+<td>72.61</td>
+<td>0.3145</td>
+</tr>
+<tr>
+<td>ETH</td>
+<td>Ethereum</td>
+<td>20.16</td>
+<td>300.35</td>
+<td>0.0671</td>
+</tr>
+<tr>
+<td>SOL</td>
+<td>Solana</td>
+<td>4.31</td>
+<td>62.41</td>
+<td>0.069</td>
+</tr>
+<tr>
+<td>XRP</td>
+<td>XRP</td>
+<td>2.35</td>
+<td>84.69</td>
+<td>0.0277</td>
+</tr>
+<tr>
+<td>DOGE</td>
+<td>Dogecoin</td>
+<td>1.5</td>
+<td>14.05</td>
+<td>0.1066</td>
+</tr>
+<tr>
+<td>NEAR</td>
+<td>NEAR Protocol</td>
+<td>1.41</td>
+<td>7.02</td>
+<td>0.2007</td>
+</tr>
+<tr>
+<td>ZEC</td>
+<td>Zcash</td>
+<td>1.4</td>
+<td>21.05</td>
+<td>0.0667</td>
+</tr>
+<tr>
+<td>USD1</td>
+<td>USD1</td>
+<td>1.37</td>
+<td>4.07</td>
+<td>0.3362</td>
+</tr>
+</tbody>
+</table>
+<h2>03_highest_priced_cryptocurrencies — Highest-priced cryptocurrencies (latest snapshot)</h2>
+<p><strong>What it does:</strong> Top 10 by current price in USD. Price alone does not imply large market cap.</p>
+<p><strong>Rows returned:</strong> 10</p>
+<table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>name</th>
+<th>price_usd</th>
+<th>market_cap_bn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BTC</td>
+<td>Bitcoin</td>
+<td>82,325</td>
+<td>1,654.64</td>
+</tr>
+<tr>
+<td>PAXG</td>
+<td>PAX Gold</td>
+<td>4,168.85</td>
+<td>1.84</td>
+</tr>
+<tr>
+<td>XAUT</td>
+<td>Tether Gold</td>
+<td>4,162.84</td>
+<td>3.37</td>
+</tr>
+<tr>
+<td>ETH</td>
+<td>Ethereum</td>
+<td>2,459.09</td>
+<td>300.35</td>
+</tr>
+<tr>
+<td>ZEC</td>
+<td>Zcash</td>
+<td>1,239.19</td>
+<td>21.05</td>
+</tr>
+<tr>
+<td>BNB</td>
+<td>BNB</td>
+<td>731.17</td>
+<td>97.37</td>
+</tr>
+<tr>
+<td>XMR</td>
+<td>Monero</td>
+<td>546.59</td>
+<td>10.28</td>
+</tr>
+<tr>
+<td>BCH</td>
+<td>Bitcoin Cash</td>
+<td>279.53</td>
+<td>5.62</td>
+</tr>
+<tr>
+<td>TAO</td>
+<td>Bittensor</td>
+<td>278.59</td>
+<td>3.16</td>
+</tr>
+<tr>
+<td>QNT</td>
+<td>Quant</td>
+<td>208.35</td>
+<td>3.03</td>
+</tr>
+</tbody>
+</table>
+<h2>04_lowest_priced_cryptocurrencies — Lowest-priced cryptocurrencies (latest snapshot)</h2>
+<p><strong>What it does:</strong> Bottom 10 by current price in USD, showing their market cap tier.</p>
+<p><strong>Rows returned:</strong> 10</p>
+<table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>name</th>
+<th>price_usd</th>
+<th>market_cap_bn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTX</td>
+<td>HTX DAO</td>
+<td>1.650e-06</td>
+<td>1.46</td>
+</tr>
+<tr>
+<td>PEPE</td>
+<td>Pepe</td>
+<td>4.140e-06</td>
+<td>1.74</td>
+</tr>
+<tr>
+<td>SHIB</td>
+<td>Shiba Inu</td>
+<td>5.150e-06</td>
+<td>3.03</td>
+</tr>
+<tr>
+<td>PUMP</td>
+<td>Pump.fun</td>
+<td>0.0046</td>
+<td>2.13</td>
+</tr>
+<tr>
+<td>RAIN</td>
+<td>Rain</td>
+<td>0.0095</td>
+<td>6.75</td>
+</tr>
+<tr>
+<td>STABLE</td>
+<td>​​Stable</td>
+<td>0.0268</td>
+<td>0.73</td>
+</tr>
+<tr>
+<td>AKE</td>
+<td>Akedo</td>
+<td>0.0311</td>
+<td>0.71</td>
+</tr>
+<tr>
+<td>XDC</td>
+<td>XDC Network</td>
+<td>0.0342</td>
+<td>0.68</td>
+</tr>
+<tr>
+<td>KAS</td>
+<td>Kaspa</td>
+<td>0.0363</td>
+<td>1.01</td>
+</tr>
+<tr>
+<td>NIGHT</td>
+<td>Midnight</td>
+<td>0.0431</td>
+<td>0.72</td>
+</tr>
+</tbody>
+</table>
+<h2>05_daily_gainers — Top 10 daily gainers (latest snapshot)</h2>
+<p><strong>What it does:</strong> Cryptocurrencies with the highest positive 24h percentage change on the latest date.</p>
+<p><strong>Rows returned:</strong> 10</p>
+<table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>name</th>
+<th>change_24h_pct</th>
+<th>price_usd</th>
+<th>volume_mn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AKE</td>
+<td>Akedo</td>
+<td>17.28</td>
+<td>0.0311</td>
+<td>36.4</td>
+</tr>
+<tr>
+<td>STRK</td>
+<td>Starknet</td>
+<td>16.93</td>
+<td>0.0895</td>
+<td>454.3</td>
+</tr>
+<tr>
+<td>NEAR</td>
+<td>NEAR Protocol</td>
+<td>12.16</td>
+<td>5.37</td>
+<td>1,409.6</td>
+</tr>
+<tr>
+<td>INJ</td>
+<td>Injective</td>
+<td>10.87</td>
+<td>8.41</td>
+<td>207.5</td>
+</tr>
+<tr>
+<td>ZRO</td>
+<td>LayerZero</td>
+<td>9.43</td>
+<td>2.09</td>
+<td>158</td>
+</tr>
+<tr>
+<td>ZEC</td>
+<td>Zcash</td>
+<td>9.25</td>
+<td>1,239.19</td>
+<td>1,404</td>
+</tr>
+<tr>
+<td>PYTH</td>
+<td>Pyth Network</td>
+<td>9.23</td>
+<td>0.0941</td>
+<td>185.3</td>
+</tr>
+<tr>
+<td>VVV</td>
+<td>Venice Token</td>
+<td>7.35</td>
+<td>25</td>
+<td>53.7</td>
+</tr>
+<tr>
+<td>ARB</td>
+<td>Arbitrum</td>
+<td>7.25</td>
+<td>0.1941</td>
+<td>233</td>
+</tr>
+<tr>
+<td>FIL</td>
+<td>Filecoin</td>
+<td>7.15</td>
+<td>1.16</td>
+<td>224.3</td>
+</tr>
+</tbody>
+</table>
+<h2>06_daily_losers — Top 10 daily losers (latest snapshot)</h2>
+<p><strong>What it does:</strong> Cryptocurrencies with the most negative 24h percentage change on the latest date.</p>
+<p><strong>Rows returned:</strong> 10</p>
+<table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>name</th>
+<th>change_24h_pct</th>
+<th>price_usd</th>
+<th>volume_mn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BTW</td>
+<td>Bitway</td>
+<td>-14.13</td>
+<td>1.92</td>
+<td>24.9</td>
+</tr>
+<tr>
+<td>CC</td>
+<td>Canton</td>
+<td>-8.36</td>
+<td>0.1065</td>
+<td>28</td>
+</tr>
+<tr>
+<td>JST</td>
+<td>JUST</td>
+<td>-6.08</td>
+<td>0.1327</td>
+<td>37.6</td>
+</tr>
+<tr>
+<td>STX</td>
+<td>Stacks</td>
+<td>-3.95</td>
+<td>0.4044</td>
+<td>50.4</td>
+</tr>
+<tr>
+<td>OKB</td>
+<td>OKB</td>
+<td>-3.49</td>
+<td>118.02</td>
+<td>51.5</td>
+</tr>
+<tr>
+<td>PUMP</td>
+<td>Pump.fun</td>
+<td>-2.68</td>
+<td>0.0046</td>
+<td>289.3</td>
+</tr>
+<tr>
+<td>KAS</td>
+<td>Kaspa</td>
+<td>-2.59</td>
+<td>0.0363</td>
+<td>22</td>
+</tr>
+<tr>
+<td>JUP</td>
+<td>Jupiter</td>
+<td>-2.19</td>
+<td>0.3119</td>
+<td>95.2</td>
+</tr>
+<tr>
+<td>M</td>
+<td>MemeCore</td>
+<td>-1.62</td>
+<td>0.8169</td>
+<td>1.3</td>
+</tr>
+<tr>
+<td>NIGHT</td>
+<td>Midnight</td>
+<td>-1.43</td>
+<td>0.0431</td>
+<td>18.8</td>
+</tr>
+</tbody>
+</table>
+<h2>07_average_price_change_by_crypto — Average 24h price change by cryptocurrency (all 176 dates)</h2>
+<p><strong>What it does:</strong> Average, best and worst daily change per coin, plus how many days it moved up or down.</p>
+<p><strong>Rows returned:</strong> 143</p>
+<table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>name</th>
+<th>days</th>
+<th>avg_change_pct</th>
+<th>best_day_pct</th>
+<th>worst_day_pct</th>
+<th>up_days</th>
+<th>down_days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MCAT</td>
+<td>Marscat Token</td>
+<td>1</td>
+<td>159.479</td>
+<td>159.48</td>
+<td>159.48</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>VELVET</td>
+<td>Velvet</td>
+<td>6</td>
+<td>36.409</td>
+<td>103.98</td>
+<td>-8.23</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>STRK</td>
+<td>Starknet</td>
+<td>3</td>
+<td>25.564</td>
+<td>48.33</td>
+<td>11.44</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>B</td>
+<td>BUILDon</td>
+<td>3</td>
+<td>20.462</td>
+<td>58.12</td>
+<td>-0.64</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>RAY</td>
+<td>Raydium</td>
+<td>1</td>
+<td>12.275</td>
+<td>12.27</td>
+<td>12.27</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>PONS</td>
+<td>Pons</td>
+<td>3</td>
+<td>12.204</td>
+<td>28.3</td>
+<td>-6.88</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>LUNC</td>
+<td>Terra Luna Classic</td>
+<td>3</td>
+<td>10.838</td>
+<td>24.58</td>
+<td>-5.52</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>AKE</td>
+<td>Akedo</td>
+<td>19</td>
+<td>10.67</td>
+<td>117.26</td>
+<td>-17.12</td>
+<td>10</td>
+<td>9</td>
+</tr>
+<tr>
+<td>H</td>
+<td>Humanity</td>
+<td>11</td>
+<td>10.095</td>
+<td>74.03</td>
+<td>-57.37</td>
+<td>6</td>
+<td>5</td>
+</tr>
+<tr>
+<td>UB</td>
+<td>Unibase</td>
+<td>2</td>
+<td>8.934</td>
+<td>12.48</td>
+<td>5.39</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>US</td>
+<td>Talus</td>
+<td>4</td>
+<td>7.2</td>
+<td>22.4</td>
+<td>-2.4</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>SKYAI</td>
+<td>SkyAI</td>
+<td>6</td>
+<td>7.174</td>
+<td>58.68</td>
+<td>-25.61</td>
+<td>5</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><em>Showing first 12 of 143 rows.</em></p>
+<h2>08_market_cap_by_rank_category — Market capitalisation by rank category (latest snapshot)</h2>
+<p><strong>What it does:</strong> Total market cap and percentage share for Top 10, Top 50 and Others.</p>
+<p><strong>Rows returned:</strong> 3</p>
+<table>
+<thead>
+<tr>
+<th>rank_category</th>
+<th>coins</th>
+<th>market_cap_bn</th>
+<th>share_pct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top 10</td>
+<td>10</td>
+<td>2,533.38</td>
+<td>90.53</td>
+</tr>
+<tr>
+<td>Top 50</td>
+<td>40</td>
+<td>205.79</td>
+<td>7.35</td>
+</tr>
+<tr>
+<td>Others</td>
+<td>50</td>
+<td>59.16</td>
+<td>2.11</td>
+</tr>
+</tbody>
+</table>
+<h2>09_monthly_average_price_changes — Monthly average 24h price change</h2>
+<p><strong>What it does:</strong> Average across all coin-days per calendar month, with gainers and losers counts.</p>
+<p><strong>Rows returned:</strong> 7</p>
+<table>
+<thead>
+<tr>
+<th>year</th>
+<th>month</th>
+<th>month_name</th>
+<th>observations</th>
+<th>avg_change_pct</th>
+<th>gainers</th>
+<th>losers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026</td>
+<td>4</td>
+<td>April</td>
+<td>1000</td>
+<td>-0.041</td>
+<td>449</td>
+<td>520</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>5</td>
+<td>May</td>
+<td>3100</td>
+<td>0.266</td>
+<td>1478</td>
+<td>1499</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>6</td>
+<td>June</td>
+<td>3000</td>
+<td>-0.102</td>
+<td>1332</td>
+<td>1563</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>7</td>
+<td>July</td>
+<td>3100</td>
+<td>0.215</td>
+<td>1404</td>
+<td>1416</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>8</td>
+<td>August</td>
+<td>3000</td>
+<td>0.424</td>
+<td>1231</td>
+<td>1163</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>9</td>
+<td>September</td>
+<td>2900</td>
+<td>0.864</td>
+<td>1493</td>
+<td>1318</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>10</td>
+<td>October</td>
+<td>1500</td>
+<td>-0.278</td>
+<td>681</td>
+<td>781</td>
+</tr>
+</tbody>
+</table>
+<h2>10_highest_trading_volume_dates — Highest total trading volume dates</h2>
+<p><strong>What it does:</strong> Top 10 dates by summed 24h trading volume across the top 100 coins.</p>
+<p><strong>Rows returned:</strong> 10</p>
+<table>
+<thead>
+<tr>
+<th>date</th>
+<th>coins</th>
+<th>total_volume_bn</th>
+<th>total_market_cap_bn</th>
+<th>avg_change_pct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-06-04</td>
+<td>100</td>
+<td>371.3</td>
+<td>2,234.66</td>
+<td>-2.909</td>
+</tr>
+<tr>
+<td>2026-06-03</td>
+<td>100</td>
+<td>357.18</td>
+<td>2,282.11</td>
+<td>-0.465</td>
+</tr>
+<tr>
+<td>2026-06-05</td>
+<td>100</td>
+<td>280.31</td>
+<td>2,090.89</td>
+<td>-7.645</td>
+</tr>
+<tr>
+<td>2026-08-21</td>
+<td>100</td>
+<td>270.14</td>
+<td>2,637.92</td>
+<td>4.993</td>
+</tr>
+<tr>
+<td>2026-09-21</td>
+<td>100</td>
+<td>258.8</td>
+<td>2,964.2</td>
+<td>3.789</td>
+</tr>
+<tr>
+<td>2026-08-20</td>
+<td>100</td>
+<td>250.07</td>
+<td>2,501.53</td>
+<td>5.158</td>
+</tr>
+<tr>
+<td>2026-08-22</td>
+<td>100</td>
+<td>237.57</td>
+<td>2,648.83</td>
+<td>1.59</td>
+</tr>
+<tr>
+<td>2026-06-02</td>
+<td>100</td>
+<td>224.45</td>
+<td>2,347.31</td>
+<td>-2.339</td>
+</tr>
+<tr>
+<td>2026-05-04</td>
+<td>100</td>
+<td>217.7</td>
+<td>2,666.59</td>
+<td>1.641</td>
+</tr>
+<tr>
+<td>2026-09-23</td>
+<td>100</td>
+<td>209.91</td>
+<td>2,890.4</td>
+<td>-3.034</td>
+</tr>
+</tbody>
+</table>
+<h2>11_historical_price_comparison — Historical price comparison - first vs last snapshot</h2>
+<p><strong>What it does:</strong> Price on a coin's first date vs its last date, with percentage change (only coins present on both dates).</p>
+<p><strong>Rows returned:</strong> 87</p>
+<table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>name</th>
+<th>start_price_usd</th>
+<th>end_price_usd</th>
+<th>change_pct</th>
+<th>end_rank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ZEC</td>
+<td>Zcash</td>
+<td>309.39</td>
+<td>1,239.19</td>
+<td>300.53</td>
+<td>10</td>
+</tr>
+<tr>
+<td>NEAR</td>
+<td>NEAR Protocol</td>
+<td>1.35</td>
+<td>5.37</td>
+<td>297.78</td>
+<td>19</td>
+</tr>
+<tr>
+<td>QNT</td>
+<td>Quant</td>
+<td>72.74</td>
+<td>208.35</td>
+<td>186.43</td>
+<td>37</td>
+</tr>
+<tr>
+<td>PUMP</td>
+<td>Pump.fun</td>
+<td>0.0018</td>
+<td>0.0046</td>
+<td>153.71</td>
+<td>49</td>
+</tr>
+<tr>
+<td>UNI</td>
+<td>Uniswap</td>
+<td>3.2</td>
+<td>7.45</td>
+<td>132.81</td>
+<td>25</td>
+</tr>
+<tr>
+<td>HYPE</td>
+<td>Hyperliquid</td>
+<td>38.96</td>
+<td>82.22</td>
+<td>111.04</td>
+<td>11</td>
+</tr>
+<tr>
+<td>WLD</td>
+<td>Worldcoin</td>
+<td>0.259</td>
+<td>0.505</td>
+<td>94.99</td>
+<td>51</td>
+</tr>
+<tr>
+<td>JUP</td>
+<td>Jupiter</td>
+<td>0.1679</td>
+<td>0.3119</td>
+<td>85.73</td>
+<td>75</td>
+</tr>
+<tr>
+<td>ENA</td>
+<td>Ethena</td>
+<td>0.1102</td>
+<td>0.2037</td>
+<td>84.79</td>
+<td>41</td>
+</tr>
+<tr>
+<td>ONDO</td>
+<td>Ondo</td>
+<td>0.2536</td>
+<td>0.4664</td>
+<td>83.91</td>
+<td>47</td>
+</tr>
+<tr>
+<td>AAVE</td>
+<td>Aave</td>
+<td>90.43</td>
+<td>157.01</td>
+<td>73.63</td>
+<td>43</td>
+</tr>
+<tr>
+<td>JST</td>
+<td>JUST</td>
+<td>0.0809</td>
+<td>0.1327</td>
+<td>63.91</td>
+<td>73</td>
+</tr>
+</tbody>
+</table>
+<p><em>Showing first 12 of 87 rows.</em></p>
+<h2>12_ranking_changes — Cryptocurrency ranking changes (first vs last snapshot)</h2>
+<p><strong>What it does:</strong> Rank on 2026-04-21 vs 2026-10-15. Positive rank_change = moved up the rankings.</p>
+<p><strong>Rows returned:</strong> 15</p>
+<table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>name</th>
+<th>first_rank</th>
+<th>last_rank</th>
+<th>rank_change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M</td>
+<td>MemeCore</td>
+<td>17</td>
+<td>54</td>
+<td>-37</td>
+</tr>
+<tr>
+<td>PI</td>
+<td>Pi Network</td>
+<td>49</td>
+<td>84</td>
+<td>-35</td>
+</tr>
+<tr>
+<td>QNT</td>
+<td>Quant</td>
+<td>67</td>
+<td>37</td>
+<td>30</td>
+</tr>
+<tr>
+<td>ENA</td>
+<td>Ethena</td>
+<td>71</td>
+<td>41</td>
+<td>30</td>
+</tr>
+<tr>
+<td>NEAR</td>
+<td>NEAR Protocol</td>
+<td>47</td>
+<td>19</td>
+<td>28</td>
+</tr>
+<tr>
+<td>WLD</td>
+<td>Worldcoin</td>
+<td>79</td>
+<td>51</td>
+<td>28</td>
+</tr>
+<tr>
+<td>UNI</td>
+<td>Uniswap</td>
+<td>44</td>
+<td>25</td>
+<td>19</td>
+</tr>
+<tr>
+<td>WLFI</td>
+<td>World Liberty Financial</td>
+<td>38</td>
+<td>56</td>
+<td>-18</td>
+</tr>
+<tr>
+<td>SKY</td>
+<td>Sky</td>
+<td>45</td>
+<td>63</td>
+<td>-18</td>
+</tr>
+<tr>
+<td>PUMP</td>
+<td>Pump.fun</td>
+<td>66</td>
+<td>49</td>
+<td>17</td>
+</tr>
+<tr>
+<td>JUP</td>
+<td>Jupiter</td>
+<td>91</td>
+<td>75</td>
+<td>16</td>
+</tr>
+<tr>
+<td>MNT</td>
+<td>Mantle</td>
+<td>43</td>
+<td>58</td>
+<td>-15</td>
+</tr>
+</tbody>
+</table>
+<p><em>Showing first 12 of 15 rows.</em></p>
+<h2>13_daily_market_cap_trends — Daily market capitalisation trend</h2>
+<p><strong>What it does:</strong> Total market cap, trading volume, gainers/losers and average change per snapshot date.</p>
+<p><strong>Rows returned:</strong> 176</p>
+<table>
+<thead>
+<tr>
+<th>date</th>
+<th>coins</th>
+<th>total_market_cap_bn</th>
+<th>total_volume_bn</th>
+<th>avg_change_pct</th>
+<th>gainers</th>
+<th>losers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-04-21</td>
+<td>100</td>
+<td>2,554.51</td>
+<td>162.57</td>
+<td>-0.555</td>
+<td>26</td>
+<td>72</td>
+</tr>
+<tr>
+<td>2026-04-22</td>
+<td>100</td>
+<td>2,656.01</td>
+<td>194.78</td>
+<td>1.814</td>
+<td>79</td>
+<td>19</td>
+</tr>
+<tr>
+<td>2026-04-23</td>
+<td>100</td>
+<td>2,615.37</td>
+<td>172.64</td>
+<td>-1.286</td>
+<td>20</td>
+<td>78</td>
+</tr>
+<tr>
+<td>2026-04-24</td>
+<td>100</td>
+<td>2,613.07</td>
+<td>134.87</td>
+<td>1.016</td>
+<td>61</td>
+<td>36</td>
+</tr>
+<tr>
+<td>2026-04-25</td>
+<td>100</td>
+<td>2,605.18</td>
+<td>76.85</td>
+<td>-0.603</td>
+<td>33</td>
+<td>63</td>
+</tr>
+<tr>
+<td>2026-04-26</td>
+<td>100</td>
+<td>2,629.78</td>
+<td>72.44</td>
+<td>0.941</td>
+<td>72</td>
+<td>22</td>
+</tr>
+<tr>
+<td>2026-04-27</td>
+<td>100</td>
+<td>2,587.25</td>
+<td>161.65</td>
+<td>-1.088</td>
+<td>17</td>
+<td>79</td>
+</tr>
+<tr>
+<td>2026-04-28</td>
+<td>100</td>
+<td>2,569.76</td>
+<td>128.31</td>
+<td>0.352</td>
+<td>53</td>
+<td>45</td>
+</tr>
+<tr>
+<td>2026-04-29</td>
+<td>100</td>
+<td>2,543.14</td>
+<td>168.1</td>
+<td>-1.665</td>
+<td>18</td>
+<td>79</td>
+</tr>
+<tr>
+<td>2026-04-30</td>
+<td>100</td>
+<td>2,568.44</td>
+<td>129.24</td>
+<td>0.659</td>
+<td>70</td>
+<td>27</td>
+</tr>
+<tr>
+<td>2026-05-01</td>
+<td>100</td>
+<td>2,620.68</td>
+<td>135.14</td>
+<td>0.506</td>
+<td>65</td>
+<td>31</td>
+</tr>
+<tr>
+<td>2026-05-02</td>
+<td>100</td>
+<td>2,621.93</td>
+<td>77.77</td>
+<td>0.125</td>
+<td>44</td>
+<td>51</td>
+</tr>
+</tbody>
+</table>
+<p><em>Showing first 12 of 176 rows.</em></p>
+<h2>14_missing_dates — Identify missing dates</h2>
+<p><strong>What it does:</strong> Calendar days inside the date range that have no market snapshot (flagged has_data = 0 in Dim_Date).</p>
+<p><strong>Rows returned:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th>date</th>
+<th>weekday</th>
+<th>quarter</th>
+<th>has_data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-08-27</td>
+<td>Thursday</td>
+<td>Q3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2026-09-29</td>
+<td>Tuesday</td>
+<td>Q3</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h2>15_duplicate_records — Identify duplicate records</h2>
+<p><strong>What it does:</strong> Checks for duplicate (date, crypto_id) business keys in the fact table. Expected result: 0 rows.</p>
+<p><strong>Rows returned:</strong> 0</p>
+<p><em>No rows returned.</em></p>
+<h2>16_market_dominance_top10 — Market capitalisation dominance - Top 10 coins (latest snapshot)</h2>
+<p><strong>What it does:</strong> Each coin's share of the total top-100 market cap and the cumulative share (concentration curve).</p>
+<p><strong>Rows returned:</strong> 10</p>
+<table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>name</th>
+<th>market_cap_bn</th>
+<th>dominance_pct</th>
+<th>cumulative_share_pct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BTC</td>
+<td>Bitcoin</td>
+<td>1,654.64</td>
+<td>59.13</td>
+<td>59.13</td>
+</tr>
+<tr>
+<td>ETH</td>
+<td>Ethereum</td>
+<td>300.35</td>
+<td>10.73</td>
+<td>69.86</td>
+</tr>
+<tr>
+<td>USDT</td>
+<td>Tether</td>
+<td>183.88</td>
+<td>6.57</td>
+<td>76.43</td>
+</tr>
+<tr>
+<td>BNB</td>
+<td>BNB</td>
+<td>97.37</td>
+<td>3.48</td>
+<td>79.91</td>
+</tr>
+<tr>
+<td>XRP</td>
+<td>XRP</td>
+<td>84.69</td>
+<td>3.03</td>
+<td>82.94</td>
+</tr>
+<tr>
+<td>USDC</td>
+<td>USDC</td>
+<td>72.61</td>
+<td>2.59</td>
+<td>85.53</td>
+</tr>
+<tr>
+<td>SOL</td>
+<td>Solana</td>
+<td>62.41</td>
+<td>2.23</td>
+<td>87.77</td>
+</tr>
+<tr>
+<td>TRX</td>
+<td>TRON</td>
+<td>31.58</td>
+<td>1.13</td>
+<td>88.89</td>
+</tr>
+<tr>
+<td>FIGR_HELOC</td>
+<td>Figure Heloc</td>
+<td>24.8</td>
+<td>0.89</td>
+<td>89.78</td>
+</tr>
+<tr>
+<td>ZEC</td>
+<td>Zcash</td>
+<td>21.05</td>
+<td>0.75</td>
+<td>90.53</td>
+</tr>
+</tbody>
+</table>
+<h2>17_market_concentration_by_category — Market concentration analysis by rank category (latest snapshot)</h2>
+<p><strong>What it does:</strong> Share of total market cap held by Top 10, Top 50 and Others, plus the Herfindahl-Hirschman Index (HHI).</p>
+<p><strong>Rows returned:</strong> 3</p>
+<table>
+<thead>
+<tr>
+<th>rank_category</th>
+<th>coins</th>
+<th>share_pct</th>
+<th>hhi_contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top 10</td>
+<td>10</td>
+<td>90.53</td>
+<td>3,690.3</td>
+</tr>
+<tr>
+<td>Top 50</td>
+<td>40</td>
+<td>7.35</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Others</td>
+<td>50</td>
+<td>2.11</td>
+<td>0.1</td>
+</tr>
+</tbody>
+</table>
+<h2>18_highest_volatility_cryptocurrencies — Highest-volatility cryptocurrencies (minimum 30 valid days)</h2>
+<p><strong>What it does:</strong> Average 24h intraday range % = (high - low) / low. Excludes illiquid coins with invalid ranges and requires &gt;= 30 valid days.</p>
+<p><strong>Rows returned:</strong> 10</p>
+<table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>name</th>
+<th>valid_days</th>
+<th>avg_volatility_pct</th>
+<th>max_volatility_pct</th>
+<th>avg_daily_change_pct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LAB</td>
+<td>LAB</td>
+<td>39</td>
+<td>51.09</td>
+<td>328.43</td>
+<td>4.92</td>
+</tr>
+<tr>
+<td>BEAT</td>
+<td>Audiera</td>
+<td>62</td>
+<td>30.6</td>
+<td>123.16</td>
+<td>3.324</td>
+</tr>
+<tr>
+<td>BTW</td>
+<td>Bitway</td>
+<td>65</td>
+<td>26.76</td>
+<td>115.44</td>
+<td>3.633</td>
+</tr>
+<tr>
+<td>M</td>
+<td>MemeCore</td>
+<td>176</td>
+<td>13.32</td>
+<td>442.02</td>
+<td>-0.387</td>
+</tr>
+<tr>
+<td>HASH</td>
+<td>Provenance Blockchain</td>
+<td>54</td>
+<td>13.2</td>
+<td>31.77</td>
+<td>1.852</td>
+</tr>
+<tr>
+<td>DEXE</td>
+<td>DeXe</td>
+<td>83</td>
+<td>12.29</td>
+<td>41.81</td>
+<td>1.501</td>
+</tr>
+<tr>
+<td>VVV</td>
+<td>Venice Token</td>
+<td>155</td>
+<td>11.06</td>
+<td>45.41</td>
+<td>0.745</td>
+</tr>
+<tr>
+<td>TRUMP</td>
+<td>Official Trump</td>
+<td>40</td>
+<td>11</td>
+<td>105.71</td>
+<td>0.58</td>
+</tr>
+<tr>
+<td>ETHFI</td>
+<td>Ether.fi</td>
+<td>49</td>
+<td>10.25</td>
+<td>23.2</td>
+<td>0.703</td>
+</tr>
+<tr>
+<td>DASH</td>
+<td>Dash</td>
+<td>63</td>
+<td>10.21</td>
+<td>32.76</td>
+<td>0.842</td>
+</tr>
+</tbody>
+</table>
+<h2>19_lowest_volatility_cryptocurrencies — Lowest-volatility cryptocurrencies (minimum 30 valid days)</h2>
+<p><strong>What it does:</strong> Same metric as query 18, ordered ascending. Stablecoins and tokenised funds dominate the low-volatility end.</p>
+<p><strong>Rows returned:</strong> 10</p>
+<table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>name</th>
+<th>valid_days</th>
+<th>avg_volatility_pct</th>
+<th>max_volatility_pct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BUIDL</td>
+<td>BlackRock USD Institutional Digital Liquidity Fund</td>
+<td>176</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>OUSG</td>
+<td>OUSG</td>
+<td>39</td>
+<td>0.009</td>
+<td>0.035</td>
+</tr>
+<tr>
+<td>USTB</td>
+<td>Invesco Short Duration US Government Securities Fund</td>
+<td>176</td>
+<td>0.009</td>
+<td>0.09</td>
+</tr>
+<tr>
+<td>JAAA</td>
+<td>Janus Henderson Anemoy AAA CLO Fund</td>
+<td>105</td>
+<td>0.012</td>
+<td>0.096</td>
+</tr>
+<tr>
+<td>JTRSY</td>
+<td>Janus Henderson Anemoy Treasury Fund</td>
+<td>132</td>
+<td>0.014</td>
+<td>0.909</td>
+</tr>
+<tr>
+<td>USYC</td>
+<td>Circle USYC</td>
+<td>110</td>
+<td>0.016</td>
+<td>0.893</td>
+</tr>
+<tr>
+<td>USDGO</td>
+<td>USDGO</td>
+<td>110</td>
+<td>0.038</td>
+<td>0.16</td>
+</tr>
+<tr>
+<td>USDT</td>
+<td>Tether</td>
+<td>176</td>
+<td>0.039</td>
+<td>0.157</td>
+</tr>
+<tr>
+<td>YLDS</td>
+<td>YLDS</td>
+<td>98</td>
+<td>0.046</td>
+<td>0.195</td>
+</tr>
+<tr>
+<td>DAI</td>
+<td>Dai</td>
+<td>176</td>
+<td>0.05</td>
+<td>0.253</td>
+</tr>
+</tbody>
+</table>
+<h2>20_gainers_losers_by_market_cap_category — Gainers vs losers by market cap category (latest snapshot)</h2>
+<p><strong>What it does:</strong> Breadth of the market by size tier: how many coins rose or fell on the latest date.</p>
+<p><strong>Rows returned:</strong> 4</p>
+<table>
+<thead>
+<tr>
+<th>market_cap_category</th>
+<th>coins</th>
+<th>gainers</th>
+<th>losers</th>
+<th>unchanged</th>
+<th>avg_change_pct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small Cap</td>
+<td>21</td>
+<td>14</td>
+<td>6</td>
+<td>1</td>
+<td>3.479</td>
+</tr>
+<tr>
+<td>Large Cap</td>
+<td>11</td>
+<td>5</td>
+<td>6</td>
+<td>0</td>
+<td>1.257</td>
+</tr>
+<tr>
+<td>Mid Cap</td>
+<td>65</td>
+<td>47</td>
+<td>17</td>
+<td>1</td>
+<td>0.81</td>
+</tr>
+<tr>
+<td>Mega Cap</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>0.789</td>
+</tr>
+</tbody>
+</table>
+<h2>21_volume_to_market_cap_activity — Most actively traded relative to size (latest snapshot, volume &gt; 0)</h2>
+<p><strong>What it does:</strong> Coins with the highest volume-to-market-cap ratio, a measure of trading turnover / speculative activity.</p>
+<p><strong>Rows returned:</strong> 10</p>
+<table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>name</th>
+<th>volume_to_mcap</th>
+<th>volume_bn</th>
+<th>market_cap_bn</th>
+<th>change_24h_pct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STRK</td>
+<td>Starknet</td>
+<td>0.6843</td>
+<td>0.45</td>
+<td>0.66</td>
+<td>16.93</td>
+</tr>
+<tr>
+<td>USDT</td>
+<td>Tether</td>
+<td>0.4086</td>
+<td>75.13</td>
+<td>183.88</td>
+<td>-0</td>
+</tr>
+<tr>
+<td>USD1</td>
+<td>USD1</td>
+<td>0.3362</td>
+<td>1.37</td>
+<td>4.07</td>
+<td>-0</td>
+</tr>
+<tr>
+<td>USDC</td>
+<td>USDC</td>
+<td>0.3145</td>
+<td>22.84</td>
+<td>72.61</td>
+<td>-0.01</td>
+</tr>
+<tr>
+<td>PYTH</td>
+<td>Pyth Network</td>
+<td>0.2502</td>
+<td>0.19</td>
+<td>0.74</td>
+<td>9.23</td>
+</tr>
+<tr>
+<td>INJ</td>
+<td>Injective</td>
+<td>0.2468</td>
+<td>0.21</td>
+<td>0.84</td>
+<td>10.87</td>
+</tr>
+<tr>
+<td>SUI</td>
+<td>Sui</td>
+<td>0.2429</td>
+<td>1.03</td>
+<td>4.26</td>
+<td>1.48</td>
+</tr>
+<tr>
+<td>USDG</td>
+<td>Global Dollar</td>
+<td>0.2324</td>
+<td>0.71</td>
+<td>3.06</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td>FIL</td>
+<td>Filecoin</td>
+<td>0.2314</td>
+<td>0.22</td>
+<td>0.97</td>
+<td>7.15</td>
+</tr>
+<tr>
+<td>NEAR</td>
+<td>NEAR Protocol</td>
+<td>0.2007</td>
+<td>1.41</td>
+<td>7.02</td>
+<td>12.16</td>
+</tr>
+</tbody>
+</table>
+<h2>22_days_in_top10 — Most consistent top-10 cryptocurrencies</h2>
+<p><strong>What it does:</strong> Number of snapshot dates each coin spent in the Top 10 rank category.</p>
+<p><strong>Rows returned:</strong> 10</p>
+<table>
+<thead>
+<tr>
+<th>symbol</th>
+<th>name</th>
+<th>days_in_top10</th>
+<th>avg_market_cap_bn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BTC</td>
+<td>Bitcoin</td>
+<td>176</td>
+<td>1,449.36</td>
+</tr>
+<tr>
+<td>ETH</td>
+<td>Ethereum</td>
+<td>176</td>
+<td>257.68</td>
+</tr>
+<tr>
+<td>USDT</td>
+<td>Tether</td>
+<td>176</td>
+<td>185.5</td>
+</tr>
+<tr>
+<td>BNB</td>
+<td>BNB</td>
+<td>176</td>
+<td>86.78</td>
+</tr>
+<tr>
+<td>XRP</td>
+<td>XRP</td>
+<td>176</td>
+<td>79.14</td>
+</tr>
+<tr>
+<td>USDC</td>
+<td>USDC</td>
+<td>176</td>
+<td>74.44</td>
+</tr>
+<tr>
+<td>SOL</td>
+<td>Solana</td>
+<td>176</td>
+<td>50.9</td>
+</tr>
+<tr>
+<td>TRX</td>
+<td>TRON</td>
+<td>176</td>
+<td>31.7</td>
+</tr>
+<tr>
+<td>FIGR_HELOC</td>
+<td>Figure Heloc</td>
+<td>176</td>
+<td>20.77</td>
+</tr>
+<tr>
+<td>HYPE</td>
+<td>Hyperliquid</td>
+<td>79</td>
+<td>14.89</td>
+</tr>
+</tbody>
+</table></article></div></main>
+</body>
+</html>

@@ -1,5 +1,10 @@
 # Cryptocurrency Market Intelligence & Analytics Dashboard
 
+**🌐 Live portfolio website:** **[https://dadirajyalakshmi.github.io/cryptocurrency_dashboard/](https://dadirajyalakshmi.github.io/cryptocurrency_dashboard/)** — interactive gallery of all 5 dashboard pages, the 14 insights, 13 EDA charts, the rendered notebook, SQL results and direct downloads (PBIX, PBIT, PDF, DAX library, notebook, SQL scripts).
+
+[![Live Site](https://img.shields.io/badge/Live%20Site-GitHub%20Pages-38BDF8)](https://dadirajyalakshmi.github.io/cryptocurrency_dashboard/)
+[![Power BI](https://img.shields.io/badge/Power%20BI-PBIX%20%7C%20PBIT%20%7C%20PDF-F2C811)](powerbi/)
+
 An end-to-end, portfolio-ready analytics project built on **real** daily top-100 cryptocurrency market data (CoinGecko, via the CC BY 4.0 `UrvishAhir1/daily-crypto-tracker-dataset`): Python profiling & cleaning → SQLite star schema → 22 analytical SQL queries → executed EDA notebook → a 5-page dark-themed **Power BI** report with **78 DAX measures** → documentation, data-quality audit and 14 quantified business findings.
 
 **Data window:** 21 Apr 2026 → 15 Oct 2026 · **176 daily snapshots** · **17,600 coin-day records** · **143 unique coins** · **latest snapshot 15 Oct 2026** · no fabricated rows — every gap and anomaly is documented.
@@ -79,6 +84,7 @@ Full write-up with tables and calculations: [`documentation/insights_and_finding
 
 | Deliverable | Where |
 |---|---|
+| **Live portfolio website (GitHub Pages)** | **[dadirajyalakshmi.github.io/cryptocurrency_dashboard](https://dadirajyalakshmi.github.io/cryptocurrency_dashboard/)** — source: [`docs/`](docs/), built by [`python/build_portfolio_site.py`](python/build_portfolio_site.py) |
 | **Final Power BI report (PBIX)** | [`powerbi/Crypto_Market_Intelligence.pbix`](powerbi/Crypto_Market_Intelligence.pbix) |
 | Power BI template (PBIT, DataFolder parameter) | [`powerbi/Crypto_Market_Intelligence.pbit`](powerbi/Crypto_Market_Intelligence.pbit) |
 | PDF export (4 visible pages) | [`powerbi/Crypto_Market_Intelligence.pdf`](powerbi/Crypto_Market_Intelligence.pdf) |
@@ -174,7 +180,9 @@ cryptocurrency_dashboard/
 │   ├── 07_data_model_diagram.py   renders the star-schema diagram
 │   ├── build_eda_notebook.py      authors the notebook → crypto_market_eda.ipynb (+ execution)
 │   ├── crypto_market_eda.ipynb    executed EDA notebook with 13 charts
-│   └── build_powerbi_project.py   generates PbixProj + compiles PBIT
+│   ├── build_powerbi_project.py   generates PbixProj + compiles PBIT
+│   └── build_portfolio_site.py    generates the static website in docs/
+├── docs/                          GitHub Pages site (index.html, eda.html, sql.html, assets/, files/)
 ├── sql/
 │   ├── 01_create_schema.sql       tables, keys, indexes
 │   └── 02_analytical_queries.sql  22 analytical queries (CTEs, window functions, ranking)
@@ -229,6 +237,8 @@ python python/07_data_model_diagram.py
 jupyter nbconvert --to notebook --execute python/crypto_market_eda.ipynb --inplace
 # rebuild the Power BI project + compile PBIT (requires pbi-tools core + .NET 9)
 python python/build_powerbi_project.py
+# regenerate the static portfolio website in docs/ (GitHub Pages source; needs nbconvert + markdown)
+python python/build_portfolio_site.py
 ```
 
 Then open `powerbi/Crypto_Market_Intelligence.pbix` directly, or open the `.pbit` and point the `DataFolder` parameter to `data/cleaned`.
